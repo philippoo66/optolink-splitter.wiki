@@ -1,3 +1,6 @@
+### Version 1.3.0.0
+- If an issue occurs with Viconnect communication, the main loop gets stopped and everything starts again (protocoll init -> run Viconn reception thread -> main loop) 
+
 ### Version 1.2.0.0
 - poll_list now possible as poll_list.py file:
   - if poll_list.py exists in working dir, poll list items are taken from there, else from settings_ini
