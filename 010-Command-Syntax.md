@@ -202,7 +202,7 @@ additional explaination see [here](https://github.com/philippoo66/optolink-split
     - cmnd = read;0x2500;22;'b:12:13';0.1;False
     - resp = 1;0x2500;18.0
 
-  - read Frostgefahr of a Vitodens, scaled without sign:
+  - read Frostgefahr of a Vitodens as hex value:
     - cmnd = read;0x2500;22;'b:16:16::raw'
     - resp = 1;0x2500;00
 
