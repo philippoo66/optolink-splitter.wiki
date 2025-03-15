@@ -1,6 +1,6 @@
 es gibt noch ein paar Änderungen, die hier nicht dokumentiert sind. Da wären z.B.
 * retain der MQTT Topics möglich/einstellbar 
-* Bug Fix bei Bit Maske Funktion im ByteBit-Filter
+* Bug Fix bei Bit Mask Funktion im ByteBit-Filter
 * LWT feature
 * diverse 'kosmetische' Änderungen
 * ...
@@ -9,6 +9,10 @@ für Details die Commits checken, vlt helfen die Kommentare ;-)
 
 ### Version 1.3.0.0
 - If an issue occurs with Viconnect communication, the main loop gets stopped and everything starts again (protocoll init -> run Viconn reception thread -> main loop) 
+
+final Version is 1.3.1.3, there were some fixes/reworks in between
+
+Feb 28, 2025
 
 ### Version 1.2.0.0
 - poll_list now possible as poll_list.py file:
