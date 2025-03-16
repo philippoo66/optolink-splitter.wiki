@@ -180,15 +180,15 @@ the requested (rsp. written) value, or the payload data or full telegram in case
 
 # ByteBit Filter
 
-`'b:<startbyte>[:<lastbyte>[:<mask>:[<endian>]]]'`
+`'b:<startbyte>[:<lastbyte>[:<mask>[:<endian>]]]'`
 
 a sub-array of the data bytes starting at `startbyte` to `lastbyte` gets picked. If no `lastbyte` is given, only `startbyte` gets picked.
 
 if `mask` is given (else missing or empty string) the mask gets applied (bit-wise AND junction) to the picked sub-array. mask can be decimal or hex (leading '0x') integer.
 
-`endian` might be 'little', 'big', 'raw'. If missing, little is default. 'raw' causes data being returned as hex byte string without leading '0x'.
+`endian` might be 'little' or 'big'. If missing, little is default. Relevant only in case of using a scale (at least '1') to convert the hex data to decimal. 
 
-So by default the ByteBit Filter returns a decimal value (different to using `read` without ByteBit Filter). 
+Remark: With version lower 1.4.0.0 the ByteBit Filter returns a decimal value by default (different to using `read` without ByteBit Filter). With those versions endian has to be set 'raw' to receive hex data.  
 
 additional explaination see [here](https://github.com/philippoo66/optolink-splitter/wiki/015-ByteBit-Filter-additional-explanation)
 
