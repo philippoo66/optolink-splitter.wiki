@@ -11,8 +11,8 @@ für Details die Commits checken, vlt helfen die Kommentare ;-)
 
 ### Version 1.4.0.0 
 - ATTENTION: ByteBit Filter made congruent. Now returns raw/hex by default if no scale is given. So set scale to 1 to achieve the same result (decimal output) as in earlier versions without scale.<br>
-now `("MyDatapoint", 0x1234, 3, 'b:2:2', 1)`, resturns same result as `("MyDatapoint", 0x1234, 3, 'b:2:2')`, before.<br>
-now `("MyDatapoint", 0x1234, 3, 'b:2:2')`, resturns same result as `("MyDatapoint", 0x1234, 3, 'b:2:2::raw')`, before.<br>
+now `("MyDatapoint", 0x1234, 3, 'b:2:2', 1),` resturns same result as `("MyDatapoint", 0x1234, 3, 'b:2:2'),` before.<br>
+now `("MyDatapoint", 0x1234, 3, 'b:2:2'),` resturns same result as `("MyDatapoint", 0x1234, 3, 'b:2:2::raw'),` before.<br>
 Same with `read; 0x1234; 3; b:2:2`. The `raw` 'endian' is kept for downward compatibility but might get removed in future versions.
  
 ### Version 1.3.0.0
