@@ -14,6 +14,7 @@ für Details die Commits checken, vlt helfen die Kommentare ;-)
 now `("MyDatapoint", 0x1234, 3, 'b:2:2', 1),` resturns same result as `("MyDatapoint", 0x1234, 3, 'b:2:2'),` before.<br>
 now `("MyDatapoint", 0x1234, 3, 'b:2:2'),` resturns same result as `("MyDatapoint", 0x1234, 3, 'b:2:2::raw'),` before.<br>
 Same with `read; 0x1234; 3; b:2:2`. The `raw` 'endian' is kept for downward compatibility but might get removed in future versions.
+- serlog2log.py added to convert serlog to vitolog-like format
  
 ### Version 1.3.0.0
 - If an issue occurs with Viconnect communication, the main loop gets stopped and everything starts again (protocoll init -> run Viconn reception thread -> main loop) 
