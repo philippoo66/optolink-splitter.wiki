@@ -3,7 +3,7 @@ If you enabled the vitolog in settings_ini you might probably wonder what the ru
 Here it comes:
 
 ![grafik](https://github.com/user-attachments/assets/012fcd01-e977-4615-b8cf-b123d429afb1)
-![grafik](https://github.com/user-attachments/assets/1371225c-9ba4-455b-977e-12903837a3f4)
+![grafik](https://github.com/user-attachments/assets/01266253-37e4-4f20-ab85-0c2bbf378329)
 
 [Reading vitolog.pdf](https://github.com/user-attachments/files/19467826/Reading.vitolog.pdf)
 
