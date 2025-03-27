@@ -62,7 +62,7 @@ olbreath = 0.1                  # Pause (seconds) after a request-response cycle
 
 <br>  
 
-### Version 1.1.0.1
+## Version 1.1.0.1
 - buffered csv writing implemented
   - cmd 'FlushCsv' (TCP) for immediate writing
   - buffer_to_write added to settings_ini
