@@ -4,6 +4,7 @@
 now `("MyDatapoint", 0x1234, 3, 'b:2:2', 1),` resturns same result as `("MyDatapoint", 0x1234, 3, 'b:2:2'),` before.<br>
 now `("MyDatapoint", 0x1234, 3, 'b:2:2'),` resturns same result as `("MyDatapoint", 0x1234, 3, 'b:2:2::raw'),` before.<br>
 Same with `read; 0x1234; 3; b:2:2`. The `raw` 'endian' is kept for downward compatibility but might get removed in future versions.
+If you use like `("MySensorVal", 0x1234, 3, 'b:0:1', 0.1),` nothing needs to be done.
 
 **Changes in settings_ini**:<br>
 only default values _changed_:
