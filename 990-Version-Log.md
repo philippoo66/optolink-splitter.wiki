@@ -1,12 +1,3 @@
-es gibt noch ein paar Änderungen, die hier nicht dokumentiert sind. Da wären z.B.
-* Bug Fix bei Bit Mask Funktion im ByteBit-Filter
-* LWT feature
-* diverse 'kosmetische' Änderungen
-* ...
-
-für Details die Commits checken, vlt helfen die Kommentare ;-)
-
-<br>
 
 ## Version 1.4.0.0 
 - ATTENTION: ByteBit Filter made congruent. Now returns raw/hex by default if no scale is given. So set scale to 1 to achieve the same result (decimal output) as in earlier versions without scale.<br>
@@ -41,6 +32,16 @@ mqtt_retain = False              # Publish retained messages. Last message per t
 Feb 28, 2025  
 
 <br>  
+
+es gibt noch ein paar Änderungen, die bis hier nicht dokumentiert sind. Da wären z.B.
+* Bug Fix bei Bit Mask Funktion im ByteBit-Filter
+* LWT feature
+* diverse 'kosmetische' Änderungen
+* ...
+
+für Details die Commits checken, vlt helfen die Kommentare ;-)
+
+<br>
 
 ## Version 1.2.0.0
 - poll_list now possible as poll_list.py file:
