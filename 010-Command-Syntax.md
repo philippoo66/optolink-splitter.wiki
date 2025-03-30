@@ -46,7 +46,7 @@ type: This parameter can be a number (int, float) or a string.
   - `'bin'` returns data binary according to data/byte length
   - `'f:<frmt>'` allows to specify any format accepted in a f" clause
 
-  - `'b:<startbyte>[:<lastbyte>[:<mask>[:<endian>]]]'`: ByteBit Filter: see [here](https://github.com/philippoo66/optolink-splitter/wiki/010-Command-Syntax#bytebit-filter)
+  - `'b:<startbyte>[:<lastbyte>[:<mask>[:<endian>]]]'` ByteBit Filter: see [here](https://github.com/philippoo66/optolink-splitter/wiki/010-Command-Syntax#bytebit-filter)
 
 If ByteBit Filter is used, the item tuple may expand to
 
