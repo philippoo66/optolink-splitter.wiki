@@ -154,7 +154,7 @@ writing a read only value is ignored, does not return an error.
 
 ### address
 
-the datapoint address of the request
+the datapoint address of the request. the format accords to settings_ini/resp_addr_format.
 
 ### value
 
