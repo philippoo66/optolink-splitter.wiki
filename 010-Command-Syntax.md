@@ -37,15 +37,16 @@ type: This parameter can be a number (int, float) or a string.
 
 * In case of a **string**, the following options are implemented:
 
-  - `'raw'`: value will get returned as hex byte string without leading '0x'.
-
+  - `'raw'`: value gets returned as hex byte string without leading '0x'
   - `'vdatetime'`: 'stupid' Viessmann date/time (w. Vitodens)
-
   - `'unixtime'`: bytes interpreted as Unix timestamp
-
   - `'utf8'`: bytes interpreted as utf8 string 
+  - `'bool'` retunrs _True_ if val != 0 else _False_
+  - `'onoff'` retunrs _ON_ if val != 0 else _OFF_
+  - `'bin'` returns data binary according to data/byte length
+  - `'f:<frmt>'` allows to specify any format accepted in a f" clause
 
-  - `'b:<startbyte>[:<lastbyte>[:<mask>:[<endian>]]]'`: ByteBit Filter: see [here](https://github.com/philippoo66/optolink-splitter/wiki/010-Command-Syntax#bytebit-filter)
+  - `'b:<startbyte>[:<lastbyte>[:<mask>[:<endian>]]]'`: ByteBit Filter: see [here](https://github.com/philippoo66/optolink-splitter/wiki/010-Command-Syntax#bytebit-filter)
 
 If ByteBit Filter is used, the item tuple may expand to
 
@@ -184,9 +185,16 @@ the requested (rsp. written) value, or the payload data or full telegram in case
 
 a sub-array of the data bytes starting at `startbyte` to `lastbyte` gets picked. If no `lastbyte` is given, only `startbyte` gets picked.
 
-if `mask` is given (else missing or empty string) the mask gets applied (bit-wise AND junction) to the picked sub-array. mask can be decimal or hex (leading '0x') integer.
+if `mask` is given (else missing or empty string) the mask gets applied (bit-wise AND junction) to the picked sub-array of bytes. mask can be decimal or hex (leading '0x') integer. 
 
-`endian` might be 'little' or 'big'. If missing, little is default. Relevant only in case of using a scale (at least '1') to convert the hex data to decimal. 
+Attention: mask gets applied byte by byte 'left to right'. So if you have two bytes
+```
+00000110 00000000 which would be 6 as little endian, and you want to mask 4, you need the mask
+00000100 00000000 which is 4<<8 = 1024 as mask.
+```
+If the result gets evaluated as little endian, it gives 4.
+
+`endian` might be 'little' or 'big'. If missing, little is default. Relevant only in case of using a scale (at least '1') to convert the hex data to decimal.
 
 Remark: With version lower 1.4.0.0 the ByteBit Filter returns a decimal value by default (different to using `read` without ByteBit Filter). With those versions endian has to be set 'raw' to receive hex data.  
 
