@@ -1,3 +1,15 @@
+## Version 1.4.1.0 
+- new format specifiers added: 
+  - `'bool'` retunrs True if val != 0 else False
+  - `'onoff'` retunrs ON if val != 0 else OFF
+  - `'bin'` returns data binary according to data/byte length
+  - `'f:<frmt>'` allows to specify any format accepted in a f" clause
+
+- format specifiers now can get used in combinatin with ByteBit Filter
+
+30.03.2025  
+
+<br> 
 
 ## Version 1.4.0.0 
 - ATTENTION: ByteBit Filter made congruent. Now returns raw/hex by default if no scale is given. So set scale to 1 to achieve the same result (decimal output) as in earlier versions without scale.<br>
