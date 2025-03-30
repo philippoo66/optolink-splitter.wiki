@@ -5,7 +5,7 @@
   - `'bin'` returns data binary according to data/byte length
   - `'f:<frmt>'` allows to specify any format accepted in a f" clause
 
-- format specifiers now can get used in combinatin with ByteBit Filter
+- format specifiers now can get used in combination with ByteBit Filter
 
 30.03.2025  
 
