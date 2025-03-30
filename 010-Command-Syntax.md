@@ -63,7 +63,7 @@ defines if numerical data will get converted signed or unsigned. `True` and `tru
 
 type: int
 
-up from version 1.2.0.0 there is an optional entry to allow the item only getting polled ever x-th poll cycle:
+up from version 1.2.0.0 there is an optional entry to allow the item getting polled only every x-th poll cycle:
 
 `([poll_cycle,] <name>, <address>, <length> [, <scale/type> [, <signed>]])`
 
