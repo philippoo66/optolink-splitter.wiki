@@ -190,7 +190,7 @@ if `mask` is given (else missing or empty string) the mask gets applied (bit-wis
 Attention: mask gets applied byte by byte 'left to right'. So if you have two bytes
 ```
 00000110 00000000 which would be 6 as little endian, and you want to mask 4, you need the mask
-00000100 00000000 which is 4<<8 = 1024 as mask.
+00000100 00000000 which is 4<<8 = 0x0400 = 1024 as mask.
 ```
 If the result gets evaluated as little endian, it gives 4.
 
