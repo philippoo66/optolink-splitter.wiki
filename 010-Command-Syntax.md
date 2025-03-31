@@ -194,11 +194,11 @@ Attention: mask gets applied byte by byte 'left to right'. So if you have two by
 ```
 If the result gets evaluated as little endian, it gives 4.
 
-`endian` might be 'little' or 'big'. If missing, little is default. Relevant only in case of using a scale (at least '1') to convert the hex data to decimal.
+`endian` might be 'little' or 'big'. If missing, little is default. Relevant only in case of using a scale (at least 1) to convert the hex data to decimal.
 
 Remark: With version lower 1.4.0.0 the ByteBit Filter returns a decimal value by default (different to using `read` without ByteBit Filter). With those versions endian has to be set 'raw' to receive hex data.  
 
-additional explaination see [here](https://github.com/philippoo66/optolink-splitter/wiki/015-ByteBit-Filter-additional-explanation)
+additional explaination and examples see [here](https://github.com/philippoo66/optolink-splitter/wiki/015-ByteBit-Filter-additional-explanation)
 
 ## Examples
 
