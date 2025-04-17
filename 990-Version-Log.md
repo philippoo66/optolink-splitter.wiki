@@ -1,3 +1,8 @@
+## Version 1.4.2.1 
+- print out MQTT messages other than cmnd
+
+18.04.2025
+
 ## Version 1.4.2.0 
 - MQTT logging option implemented 
 
