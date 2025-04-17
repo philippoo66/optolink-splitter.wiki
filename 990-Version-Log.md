@@ -6,7 +6,9 @@ value added:
 ```
 mqtt_logging = False             # dis/enables logging of paho.mqtt (default: False)
 ```
+18.04.2025
 
+<br> 
 
 ## Version 1.4.1.0 
 - new format specifiers added: 
