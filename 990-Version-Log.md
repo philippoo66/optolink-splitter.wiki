@@ -1,3 +1,13 @@
+## Version 1.4.2.0 
+- MQTT logging option implemented 
+
+**Changes in settings_ini**:<br>
+value added:
+```
+mqtt_logging = False             # dis/enables logging of paho.mqtt (default: False)
+```
+
+
 ## Version 1.4.1.0 
 - new format specifiers added: 
   - `'bool'` retunrs True if val != 0 else False
