@@ -118,6 +118,8 @@ same as for polling items, see [here](https://github.com/philippoo66/optolink-sp
 
 currently only integers (possible as hex with leading 0x also) as to be written as byte value are supported. So in case of scaled values perform the 'reverse scaling' by yourself. E.g. a setpoint 7.3 scaled by 1/10 has to be written as 73.
 
+negative (decimal integer) values are possible since V1.4.2.2. With older versions you need to calculate the 2's complement of you value and write that. E.g. you want to write -150 to a 2-byte datapoint, calc 2^16-150 = 65386 = 0xff6a 
+
 ## Write Raw Requests (hex byte string)
 
 `<command>; <address>; <value>`
@@ -173,6 +175,10 @@ the requested (rsp. written) value, or the payload data or full telegram in case
   - write hotwater temperature setpoint:
     - cmnd = write;0x6300;1;45
     - resp = 1;25344;45
+
+  - write level of heating curve to -15°C (Vitocal):
+    - cmnd = write;0x2006;2;0xff6a
+    - resp = 1;8198;65386
 
   - write heating period monday 08:30-13:00
     - cmnd = writeraw;0x2000;4368FFFFFFFFFFFF 
