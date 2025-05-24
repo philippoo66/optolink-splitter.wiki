@@ -1,3 +1,8 @@
+## Version 1.4.2.2 
+- made negative (integer) values possible with write command
+
+18.04.2025
+
 ## Version 1.4.2.1 
 - print out MQTT messages other than cmnd
 
