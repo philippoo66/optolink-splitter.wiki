@@ -29,8 +29,7 @@ Where XXXXX is the value of ecnDatapointType .Address for your system
 Attached is an Excel file with the ecnDatapointType table and the results of the query for a selection of systems.
 
 
-[Viessmann.Parameter.Adresses.xlsx](https://github.com/user-attachments/files/20392620/Viessmann.Parameter.Adresses.xlsx)
-
+[Viessmann.Parameter.Adresses.xlsx](https://github.com/user-attachments/files/20646192/Viessmann.Parameter.Adresses.xlsx)
 
 
 Find samples of polling lists here: https://github.com/philippoo66/optolink-splitter/wiki/350-Poll-Configuration-Samples
