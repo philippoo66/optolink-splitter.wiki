@@ -1,6 +1,6 @@
 ## Version 1.4.3.0 
 - affects one-wire utilization only
-- sometimes you might realize runaways of 1w values. this release eliminates these by supressing values of high difference against previous value up to 3 times.
+- sometimes you might realize runaways of 1w values. this release eliminates these by supressing values of high deviation against previous value up to 3 times.
 - see c_w1value for details. if you need to change the checker parameters, edit line 30 of request_util.py <br>
 ``w1val = c_w1value.W1Value(addr, max_change=10.0, max_ignore=3)``   
 
