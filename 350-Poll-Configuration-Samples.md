@@ -37,6 +37,17 @@ Connect via MQTT with ioBroker
 
 The polling list contains a test area with data points that provide values, but for which I am still looking for the correct value to read, or for which I have not yet found a correspondence on the device.
 
+### Vitocal 222-S AWBT-E-AC 221.C06 mit Vitotrol 200-A, Active Cooling Room temperature-controlled
+
+* 1 combined heating/cooling circuit
+* integrated hot water storage
+* Room temperature-controlled
+
+Connect via MQTT with Home Assitant
+
+[poll_list.py.txt](https://github.com/user-attachments/files/20951687/poll_list.py.txt)
+Based on @ChrisOertel with some additions for cooling and more sensor input
+
 ### Vitocal Vitocal 200-S AWB-E-AC 201.D16 @EarlSneedSinclair
 device-ID: 204d01440000050d
 
