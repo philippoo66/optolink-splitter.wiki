@@ -12,6 +12,7 @@ Füge den folgenden Inhalt in die Dienstdatei ein (Pfade anpassen und ggf User!)
 [Unit]
 Description=OptolinkVS2 Switch Service
 After=network-online.target
+Wants=network-online.target
 
 [Service]
 Type=simple
