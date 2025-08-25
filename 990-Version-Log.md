@@ -30,8 +30,8 @@ mqtt_logging = False             # dis/enables logging of paho.mqtt (default: Fa
 
 ## Version 1.4.1.0 
 - new format specifiers added: 
-  - `'bool'` retunrs True if val != 0 else False
-  - `'onoff'` retunrs ON if val != 0 else OFF
+  - `'bool'` returns True if val != 0 else False
+  - `'onoff'` returns ON if val != 0 else OFF
   - `'bin'` returns data binary according to data/byte length
   - `'f:<frmt>'` allows to specify any format accepted in a f" clause
 
