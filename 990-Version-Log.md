@@ -1,6 +1,5 @@
 ## Version 1.4.4.0 
 - implemented additional formats utf16 and vcaldatetime (first day of week = 00)
-- w1value check implemented
 - some debug prints removed
 - minors
 
