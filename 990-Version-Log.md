@@ -1,3 +1,9 @@
+## Version 1.4.4.0 
+- implemented additional formats utf16 and vcaldatetime (first day of week = 00)
+- minors
+
+12.09.2025
+
 ## Version 1.4.3.0 
 - affects one-wire utilization only
 - sometimes you might realize runaways of 1w values. this release eliminates these by supressing values of high deviation against previous value up to 3 times.
