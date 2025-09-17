@@ -6,7 +6,7 @@ These items get polled cyclicly (frequency: `poll_interval`) and get published t
 
 ## Entry (tuple):
 
-`(<name>, <address>, <length> [, <scale/type> [, <signed>]])`
+`([poll_cycle,] <name>, <address>, <length> [, <scale/type> [, <signed>]])`
 
 ### name
 
@@ -50,7 +50,7 @@ type: This parameter can be a number (int, float) or a string.
 
 If ByteBit Filter is used, the item tuple may expand to
 
-`(<name>, <address>, <length>, <ByteBitFilter> [, <scale/type> [, <signed>]])`
+`([poll_cycle,] <name>, <address>, <length>, <ByteBitFilter> [, <scale/type> [, <signed>]])`
 
 
 ### signed
@@ -63,9 +63,10 @@ defines if numerical data will get converted signed or unsigned. `True` and `tru
 
 type: int
 
-up from version 1.2.0.0 there is an optional entry to allow the item getting polled only every x-th poll cycle:
+up from version 1.2.0.0 there is an optional entry to allow the item getting polled only every x-th poll cycle.
 
-`([poll_cycle,] <name>, <address>, <length> [, <scale/type> [, <signed>]])`
+In case poll_cycle is 0, the item gets polled only on the first cycle and is removed from poll list afterwards. 
+
 
 ## Examples
 
@@ -97,10 +98,13 @@ Since it is already a string, ommit further `'` or `"` (even those will be erase
 
 may be `read` or short `r`
 
-### address, length, scale, signed
+### address, length, scaleType, signed
 
 same as for polling items, see [here](https://github.com/philippoo66/optolink-splitter/wiki/010-Command-Syntax#address)
 
+If ByteBit Filter is used, the term may expand to
+
+`<command>; <address>; <length>; <ByteBitFilter> [; <scale/type> [; <signed>]]`
 
 ## Write Requests (Value)
 
