@@ -1,3 +1,16 @@
+## Version 1.4.5.1 
+- message when poll only once items removed from poll_list
+- message telling with which poll item an error occured causing the script to exit
+- moinors (mainly formal)
+
+17.09.2025
+
+## Version 1.4.5.0 
+- "poll only once" implemented: items in poll_list with poll_cycle set 0 get read only once and are removed from the poll_list after initial poll cycle.
+- minors
+
+12.09.2025
+
 ## Version 1.4.4.0 
 - implemented additional formats utf16 and vcaldatetime (first day of week = 00)
 - some debug prints removed
