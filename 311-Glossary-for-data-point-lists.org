@@ -1,0 +1,22 @@
+There is a number of cryptic parameter names in the tables which may need some explanation to understand the value of the information given; this tries to shed some light.
+
+| abbreviation||||
+|---|---|---||
+|BA||Betriebsart|(BA_Standby, BA_reduziert, BA_normal, BA_Festwert)|
+|BM||Betriebsmodus|(BM_Aus, BM_Heizen, BM_Kühlen, BM_Auto)|
+|CC(T)|Compressor Coil (Temperature)|Verdichter(temperatur)||
+|COP| coefficient of performance|Leistungs(kenn)zahl||
+|EE|electric energy|||
+|EEV|electronic expansion valve||generelle Nutzung in der Literatur,dürfte hier hinkommen|
+|GWG|||Gas-Wandgerät|
+|HS(T)||Inverter(temperatur)||
+|IA(T)|Inside Air (Temperature)||generelle Nutzung in der Literatur|
+|JAZ||Jahresarbeitszahl||
+|OA(T)|Outside Air (Temperature)||generelle Nutzung in der Literatur|
+|OC(T)||||
+|OM(T)||||
+|RC(T)||||
+|SLP||Speicherladepumpe||
+|WE||Wärmeerzeuger||
+|ZP||Zirkulationspumpe||
+|||||
