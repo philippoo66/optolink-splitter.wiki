@@ -6,8 +6,8 @@ Vitoconnect traffic published on MQTT (may get disabled in ini)
 Vito
   |-addr
     |-data
-    |-function_code
-    |-message_identifier
+    |-function_code (read, write, ...)
+    |-message_identifier (request, response, ...)
   |-addr
     |-data
   ...
