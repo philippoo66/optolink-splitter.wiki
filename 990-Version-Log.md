@@ -1,3 +1,29 @@
+## Version 1.5.0.0 
+
+Vitoconnect traffic published on MQTT (may get disabled in ini)
+
+```
+Vito
+  |-addr
+    |-data
+    |-function_code
+    |-message_identifier
+  |-addr
+    |-data
+  ...
+```
+
+- bla (tbc)
+- some Pylance stuff
+
+**Changes in settings_ini**:<br>
+value added:
+```
+viconn_to_mqtt = True           # Vitoconnect traffic published on MQTT
+```
+
+32.10.2025
+
 ## Version 1.4.5.1 
 - message when poll only once items removed from poll_list
 - message telling with which poll item an error occured causing the script to exit
