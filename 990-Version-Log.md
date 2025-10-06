@@ -1,8 +1,7 @@
 ## Version 1.5.0.0 
 
 - Vitoconnect traffic published on MQTT (may get disabled in ini)
-- filter not to publish redundant data on MQTT
-
+- filter not to publish redundant data on MQTT (use command `reset_previous` to re-initialize)
 - bla (tbc)
 - some Pylance stuff
 
@@ -10,7 +9,7 @@
 value added:
 ```
 viconn_to_mqtt = True           # Vitoconnect traffic published on MQTT
-mqtt_no_redundant = False        # if True no previously published unchanged messages
+mqtt_no_redundant = False       # if True no previously published unchanged messages
 ```
 
 32.10.2025
