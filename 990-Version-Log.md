@@ -1,15 +1,20 @@
-## Version 1.5.0.1
+## Version 1.5.0.2
 
 - Vitoconnect traffic published on MQTT (may get disabled in ini)
 - filter not to publish redundant data on MQTT (use command `reset_previous` to re-initialize)
+- wo1c engery (as with vicare) implemented
 - bla (tbc)
 - some Pylance stuff
 
 **Changes in settings_ini**:<br>
-value added:
+entries added:
 ```
 viconn_to_mqtt = True           # Vitoconnect traffic published on MQTT
 mqtt_no_redundant = False       # if True no previously published unchanged messages
+
+# special for wo1c: read weekly energy statistics +++++++++++
+wo1c_energy = 0                 # 0:disabled, €N: every n-th cycle
+wo1c_e_whole_week = True        # else read only current day
 ```
 
 32.10.2025
