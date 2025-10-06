@@ -12,7 +12,7 @@ entries added:
 viconn_to_mqtt = True           # Vitoconnect traffic published on MQTT
 mqtt_no_redundant = False       # if True no previously published unchanged messages
 
-# special for wo1c: read weekly energy statistics +++++++++++
+# special for wo1c: read daily/weekly energy statistics +++++++++++
 wo1c_energy = 0                 # 0:disabled, €N: every n-th cycle
 wo1c_e_whole_week = True        # else read only current day
 ```
