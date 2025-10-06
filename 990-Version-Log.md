@@ -2,7 +2,7 @@
 
 - Vitoconnect traffic published on MQTT (may get disabled in ini)
 - filter not to publish redundant data on MQTT (use command `reset_previous` to re-initialize)
-- wo1c engery (as with vicare) implemented
+- wo1c engery via RPC (as with vicare) implemented
 - bla (tbc)
 - some Pylance stuff
 
