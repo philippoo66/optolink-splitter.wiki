@@ -1,6 +1,7 @@
 ## Version 1.5.0.2 
 
-- (under develop, feat_viconmqtt)
+under develop: feat_viconmqtt
+
 - Vitoconnect traffic published on MQTT (may get disabled in ini)
 - filter not to publish redundant data on MQTT (use command `reset_previous` to re-initialize)
 - wo1c engery via RPC (as with vicare) implemented
