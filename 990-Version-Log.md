@@ -1,4 +1,4 @@
-## Version 1.5.0.2
+## Version 1.5.0.2 (under develop, feat_viconmqtt)
 
 - Vitoconnect traffic published on MQTT (may get disabled in ini)
 - filter not to publish redundant data on MQTT (use command `reset_previous` to re-initialize)
