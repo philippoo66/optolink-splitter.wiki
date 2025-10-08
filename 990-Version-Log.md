@@ -16,7 +16,7 @@ mqtt_no_redundant = False       # if True no previously published unchanged mess
 
 # special for wo1c: read daily/weekly energy statistics +++++++++++
 wo1c_energy = 0                 # 0:disabled, €N: every n-th cycle
-wo1c_e_whole_week = True        # else read only current day
+wo1c_e_whole_week = False       # if True read all 7 day entries
 ```
 
 32.10.2025
