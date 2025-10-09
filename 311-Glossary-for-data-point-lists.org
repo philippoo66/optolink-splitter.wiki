@@ -12,6 +12,7 @@ There is a number of cryptic parameter names in the tables which may need some e
 |HS(T)||Inverter(temperatur)||
 |IA(T)|Inside Air (Temperature)||generelle Nutzung in der Literatur|
 |JAZ||Jahresarbeitszahl||
+|LON|Local Operating Network|Feldbus|welcher es genau sein mag, wird in den Listen nicht erwähnt|
 |OA(T)|Outside Air (Temperature)||generelle Nutzung in der Literatur|
 |OC(T)||||
 |OM(T)||||
