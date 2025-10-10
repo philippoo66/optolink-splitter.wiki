@@ -1,10 +1,12 @@
-## Version 1.5.0.2 
+## Version 1.5.0.5 
 
 under develop: feat_viconmqtt
 
 - Vitoconnect traffic published on MQTT (may get disabled in ini)
 - filter not to publish redundant data on MQTT (use command `reset_previous` to re-initialize)
 - wo1c engery via RPC (as with vicare) implemented
+- logger implemented -> optolinkvs2_switch.log
+- timing changed to ensure possiblle reconnect after TCP _exit_ 
 - bla (tbc)
 - some Pylance stuff
 
@@ -16,7 +18,6 @@ mqtt_no_redundant = False       # if True no previously published unchanged mess
 
 # special for wo1c: read daily/weekly energy statistics +++++++++++
 wo1c_energy = 0                 # 0:disabled, €N: every n-th cycle
-wo1c_e_whole_week = False       # if True read all 7 day entries
 ```
 
 32.10.2025
