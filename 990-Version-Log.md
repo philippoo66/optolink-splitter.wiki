@@ -7,7 +7,7 @@ in branch develop:
 - wo1c engery via RPC (as with vicare) implemented
 - logger implemented -> optolinkvs2_switch.log
 - timing changed to ensure possiblle reconnect after TCP _exit_ 
-- bla (tbc)
+- some more minors?
 - some Pylance stuff
 
 **Changes in settings_ini**:<br>
