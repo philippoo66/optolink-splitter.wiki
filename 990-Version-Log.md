@@ -20,7 +20,7 @@ mqtt_no_redundant = False       # if True no previously published unchanged mess
 wo1c_energy = 0                 # 0:disabled, €N: every n-th cycle
 ```
 
-32.10.2025
+20.10.2025
 
 ## Version 1.4.5.1 
 - message when poll only once items removed from poll_list
