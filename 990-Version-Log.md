@@ -1,3 +1,12 @@
+## Version 1.6.0.0 
+
+in branch develop:
+
+- request task control fixed: alternating Vitoconnect / (poll or mqtt or tcp) ensured <br>
+(previously 2 Viconn, 1 poll)
+
+11.11.2025
+
 ## Version 1.5.0.5 
 
 in branch develop:
