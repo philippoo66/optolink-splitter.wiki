@@ -1,6 +1,14 @@
-## Version 1.6.0.1 
+## Version 1.6.0.3
 
-in branch develop:
+- request_pointer fix another time...
+- return code on timeout with viconn_to_mqtt corrected
+  
+
+## Version 1.6.0.2 
+
+- minor issue with request_pointer fixed
+
+## Version 1.6.0.1 
 
 - request task control fixed: alternating Vitoconnect / (poll or mqtt or tcp) ensured <br>
 (previously 2 Viconn, 1 poll)
