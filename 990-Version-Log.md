@@ -1,8 +1,9 @@
-## Version 1.6.0.3
+## Version 1.6.0.5
 
-- request_pointer fix another time...
+- several times reworked regarding request_pointer and timing...
 - return code on timeout with viconn_to_mqtt corrected
-  
+
+16.11.2025
 
 ## Version 1.6.0.2 
 
