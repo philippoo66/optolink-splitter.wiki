@@ -1,3 +1,10 @@
+## Version 1.6.1.0 
+- new format specifiers added: 
+  - `'boolinv'` returns True if val == 0 else False
+  - `'onoff'` returns ON if val == 0 else OFF
+
+18.11.2025
+
 ## Version 1.6.0.5
 
 - several times reworked regarding request_pointer and timing...
@@ -17,8 +24,6 @@
 11.11.2025
 
 ## Version 1.5.0.5 
-
-in branch develop:
 
 - Vitoconnect traffic published on MQTT (may get disabled in ini)
 - filter not to publish redundant data on MQTT (use command `reset_previous` to re-initialize)
