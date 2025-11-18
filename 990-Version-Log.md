@@ -1,7 +1,7 @@
 ## Version 1.6.1.0 
 - new format specifiers added: 
   - `'boolinv'` returns True if val == 0 else False
-  - `'onoff'` returns ON if val == 0 else OFF
+  - `'offon'` returns ON if val == 0 else OFF
 
 18.11.2025
 
