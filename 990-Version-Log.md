@@ -1,3 +1,6 @@
+## Version 1.6.1.1 
+- BB Filter one byte notation 'b:2' bug fixed  
+
 ## Version 1.6.1.0 
 - new format specifiers added: 
   - `'boolinv'` returns True if val == 0 else False
