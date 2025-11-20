@@ -1,3 +1,8 @@
+## Version 1.7.0.0 
+- New TCP solution. Properly cleans up and releases all connections. 
+
+20.11.2025
+
 ## Version 1.6.1.1 
 - BB Filter one byte notation 'b:2' bug fixed  
 
