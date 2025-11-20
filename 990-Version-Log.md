@@ -1,3 +1,16 @@
+## Version 1.7.1.0 
+- switch to disable optolinkvs2_switch.log file
+- some log messages removed, some log messages added
+- cosmetics
+
+**Changes in settings_ini**:<br>
+entries added:
+```
+no_logger_file = False          # if true the optolinksvs2_switch.log will not get written  
+```
+ 
+20.11.2025
+
 ## Version 1.7.0.0 
 - New TCP solution. Properly cleans up and releases all connections. 
 
