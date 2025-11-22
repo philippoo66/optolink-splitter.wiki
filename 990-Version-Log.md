@@ -1,6 +1,7 @@
 ## Version 1.7.1.0 
 - switch to disable optolinkvs2_switch.log file
 - some log messages removed, some log messages added
+- logger_util some rework by ChatGPT
 - cosmetics
 
 **Changes in settings_ini**:<br>
