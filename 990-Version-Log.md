@@ -1,3 +1,10 @@
+## Version 1.7.1.2 
+- another TCP enhancement (timeout & loop instead of blocking forever)
+- issue with Viessdata csv if once_only poll items fixed
+- vitolog.txt renamed to viconnlog.txt
+
+29.11.2025
+
 ## Version 1.7.1.0 
 - switch to disable optolinkvs2_switch.log file
 - some log messages removed, some log messages added
