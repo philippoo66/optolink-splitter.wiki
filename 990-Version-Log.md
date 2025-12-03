@@ -3,11 +3,12 @@
 - sync time reset after sucessful raw reception
 - olbreath in case of protocol err decreased from 5x to 2x 
 - Tcp messages are terminated by \n
+- default of olbreath decreased to 50ms
 
 **Changes in settings_ini**:<br>
 only default value _changed_:
 ```
-olbreath = 0.05   # was 0.1 before
+olbreath = 0.05                 # Pause (seconds) after a request-response cycle (default: 0.05)
 ``` 
 
 03.12.2025
