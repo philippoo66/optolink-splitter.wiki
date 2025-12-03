@@ -1,7 +1,11 @@
+## Version 1.8.0.1
+- Tcp messages are terminated by \n
+
+03.12.2025
+
 ## Version 1.8.0.0
 **VS1/KW Protocol implemented (selectable). No more need of vs1test branch, one serviced branch for all.**  
 - Vitoconnect with KW might probably not work - **TESTER WANTED with KW device and Vitoconnnect**
-
 
 **Changes in settings_ini**:<br>
 entries added:
