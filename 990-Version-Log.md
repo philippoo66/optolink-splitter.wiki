@@ -1,5 +1,12 @@
 ## Version 1.8.0.1
+- return code of VS1 receive_fullraw() propagated
 - Tcp messages are terminated by \n
+
+**Changes in settings_ini**:<br>
+only default value _changed_:
+```
+olbreath = 0.05   # was 0.1 before
+``` 
 
 03.12.2025
 
