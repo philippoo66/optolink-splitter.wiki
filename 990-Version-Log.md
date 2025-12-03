@@ -1,5 +1,5 @@
 ## Version 1.8.0.0
-### VS1/KW Protocol implemented (selectable). No more need of vs1test branch, one serviced branch for all.  
+**VS1/KW Protocol implemented (selectable). No more need of vs1test branch, one serviced branch for all.**  
 - Vitoconnect with KW might probably not work - **TESTER WANTED with KW device and Vitoconnnect**
 
 
