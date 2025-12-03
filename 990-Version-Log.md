@@ -1,5 +1,7 @@
 ## Version 1.8.0.1
 - return code of VS1 receive_fullraw() propagated
+- sync time reset after sucessful raw reception
+- olbreath in case of protocol err decreased from 5x to 2x 
 - Tcp messages are terminated by \n
 
 **Changes in settings_ini**:<br>
