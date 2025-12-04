@@ -1,6 +1,7 @@
-## Version 1.8.1.1
+## Version 1.8.1.2
 - 'special commands' implemented also with TCP
 - exception "non-hexadecimal number..." with fullraw commands captured
+- minors
 
 04.11.2025
 
