@@ -236,7 +236,7 @@ Special commands to be sent to `/cmnd` topic with MQTT or directly with TCP in o
 
 # Special Protocol Options
 
-Instead of sending read/write requests as described above, you may send Optolink telegrams as hex strings to get forwarded to the device and the response gets received and passed back. This way you are completly free in communicating.
+Instead of sending read/write requests as described above, you may send Optolink telegrams as hex strings to get forwarded to the device and the response to get received and passed back. This way you are completely free in communicating.
 
 There are 2 froms of the raw communication:
 
