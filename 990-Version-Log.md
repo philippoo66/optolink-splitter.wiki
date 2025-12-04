@@ -1,3 +1,9 @@
+## Version 1.8.1.1
+- 'special commands' implemented also with TCP
+- exception "non-hexadecimal number..." with fullraw commands captured
+
+04.11.2025
+
 ## Version 1.8.1.0
 - 'special commands' implemented, mechnism currently with mqtt only (existing TCP commands unaffected) <br>
    _will get applied to tcp also sooner or later, but the response mecanism is issue up to now._
