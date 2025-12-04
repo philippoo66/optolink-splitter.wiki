@@ -149,7 +149,8 @@ a hex byte string without leading '0x'
 ### return_code
 
 - 01=success
-- 03=ErrMsg, 15=NACK, 20=UnknB0_Err, 41=STX_Err, AA=HandleLost, FD=PlLen_Err, FE=CRC_Err, FF=TimeOut (all hex)
+- 03=ErrMsg, 15=NACK, 20=UnknB0_Err, 41=STX_Err, FD=PlLen_Err, FE=CRC_Err, FF=TimeOut (all hex) <br>
+  AA=HandleLost, AB=NoMorePollItem, AC=RawFromHexConvErr 
 
 data in case of 03 - ErrMsg (as known):
 * 0x01: invalid address
@@ -224,3 +225,35 @@ additional explaination and examples see [here](https://github.com/philippoo66/o
     - cmnd = read;0x2500;22;'b:16:16'
     - resp = 1;0x2500;00
 
+# Special Commands
+
+Special commands to be sent to `/cmnd` topic with MQTT or directly with TCP in order to achive certain actions with the Optolink-Splitter, not / rather than with the connected device:
+
+- `forcepoll` triggers polling if not active
+- `resetrecent` resets the _mqtt_no_redundant_ filter
+- `resettcp`, `exit` forces the TCP loop to exit (close everything) and restart
+- `flushcsv` flushes the csv if _write_viessdata_csv_
+
+# Special Protocol Options
+
+Instead of sending read/write requests as described above, you may send Optolink telegrams as hex strings (e.g. `4105000100f80402` - reads 4 bytes at 0f) to get forwarded to the device and the response gets received and passed back. This way you are completly free in communicating.
+
+there are 2 froms of the raw communication:
+
+### The fullraw Mode
+
+In this mode the pure telegram string is sent to the Splitter. The reception is based on timing only. As soon as no more data is received for settings_ini.`fullraw_eot_time`, the telegram is decided as being complete and the data get passed back.
+
+If no data received within settings_ini.`fullraw_timeout`, the request returns without data.
+
+### The raw Mode
+
+In this mode the `raw` command is prefixed, separated by semicolon, e.g. `raw;4105000100f80402`. In this case the reception is based on the expected telegram format. The response telegram is checked formally based on the protocol specs. Length is taken from telegramm (if applicable), correctness or formal errors are detected and retured as return code, e.g. `1;064109010100f80420cb1fc9da`.
+
+This way with VS2/300 protocol the raw mode is slightly faster since it is not required to wait for 'eot_timeout' to determine the end of the telegram. With VS1/KW protocol there is no difference since KW spec does not include lenght info. Accordingly with VS1 the only return codes are 01 for success or FF if no reception at all within `fullraw_timeout` or AC if the from_hex conversion fails.
+
+
+
+
+   
+ 
