@@ -1,5 +1,6 @@
 ## Version 1.8.1.0
-- 'special commands' implemented, mechnism currently with mqtt only (existing TCP commands unaffected)
+- 'special commands' implemented, mechnism currently with mqtt only (existing TCP commands unaffected) <br>
+   _will get applied to tcp also sooner or later, but the response mecanism is issue up to now._
   - `forcepoll` triggers polling if not active
   - `resetrecent` resets the _mqtt_no_redundant_ filter
   - `resettcp` forces the TCP loop to exit (close everything) and restart
