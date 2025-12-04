@@ -1,3 +1,13 @@
+## Version 1.8.1.0
+- 'special commands' implemented, mechnism currently with mqtt only (existing TCP commands unaffected)
+  - `forcepoll` triggers polling if not active
+  - `resetrecent` resets the _mqtt_no_redundant_ filter
+  - `resettcp` forces the TCP loop to exit (close everything) and restart
+  - `flushcsv` flushes the csv if _write_viessdata_csv_
+
+04.11.2025
+
+
 ## Version 1.8.0.1
 - return code (01 or FF) of receive_fullraw() propagated
 - sync time reset after sucessful raw reception
