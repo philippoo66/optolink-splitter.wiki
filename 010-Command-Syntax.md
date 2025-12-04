@@ -225,7 +225,7 @@ additional explaination and examples see [here](https://github.com/philippoo66/o
     - cmnd = read;0x2500;22;'b:16:16'
     - resp = 1;0x2500;00
 
-# Special Commands
+# Action Commands
 
 Special commands to be sent to `/cmnd` topic with MQTT or directly with TCP in order to achive certain actions with the Optolink-Splitter, not / rather than with the connected device:
 
