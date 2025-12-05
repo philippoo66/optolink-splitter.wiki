@@ -92,7 +92,7 @@ In case poll_cycle is 0, the item gets polled only once on the first cycle and i
     (0, "Herstellnummer_Kessel", 0xf010, 16, 'utf8'),
 
     # sub-topic example
-    ("WP_HK1/Zirkulation", 0x0490, 1, 'bool'),
+    ("WP_HK1/Zirkulation", 0x0490, 1, 'onoff'),
     ("WP_HK1/Vorlauftemp", 0x16B2, 2, 0.1, False),
     ("WP_HK1/Ruecklauftemp", 0x16B3, 2, 0.1, False),
     ("WP_HK1/Vorlaufsolltemperatur", 0x1800, 2, 0.1, False),
