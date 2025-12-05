@@ -144,6 +144,20 @@ same as for polling items, see [here](https://github.com/philippoo66/optolink-sp
 
 a hex byte string without leading '0x'
 
+## Function Request
+
+`<command>; <fctcode>; <addr>; <reqlen> [; data [; protid]]`
+
+This is used to perform (even) special requests such as Remote_Procedure_Call, PROZESS_READ/WRITE, ... . Also the Protocol/Message Identifier might get altered. For details see [VS2 Message Format](https://github.com/sarnau/InsideViessmannVitosoft/blob/main/VitosoftCommunication.md#vs2-message-format).
+
+### command
+
+may be `request` or short `req`
+
+
+{tbc}
+
+
 ## Response to Requests
 
 `<return_code>; <address>; <value>`
