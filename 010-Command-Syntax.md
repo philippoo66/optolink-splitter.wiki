@@ -170,7 +170,7 @@ is the address used with the function request. Can get entered as hex (leading '
 
 type: int
 
-is the data lenght related to the function request. may be the lenght of the transmitted data.
+is the data lenght related to the function request. may be the lenght of the requested or transmitted data.
 
 ### data 
 
