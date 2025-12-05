@@ -191,9 +191,9 @@ Protocol|Message Identifier, see [VS2 Message Format](https://github.com/sarnau/
 ### return_code
 
 - 01=success
-- 03=ErrMsg, 15=NACK, 20=UnknB0_Err, 41=STX_Err, FD=PlLen_Err, FE=CRC_Err, FF=TimeOut, AA=HandleLost, AB=NoMorePollItem (all hex)
+- 03=ErrMsg, 15=NACK, 20=UnknB0_Err, 41=STX_Err, FD=PlLen_Err, FE=CRC_Err, FF=TimeOut, AA=HandleLost (all hex)
 
-value in case of 03 - ErrMsg (as known):
+value in case of return_code 03 - ErrMsg (as known):
 * 0x01: invalid address
 * 0x04: invalid length
 * 0x21: value out of bounds
@@ -282,12 +282,12 @@ If no data received within settings_ini.`fullraw_timeout`, the request returns w
 
 In this mode the `raw` command is prefixed, separated by semicolon, e.g. `raw;4105000100f80402`. In this case the reception is based on the expected telegram format. The response telegram is checked formally based on the protocol specs. Length is taken from telegramm (if applicable), correctness or formal errors are detected and retured as return code, e.g. `1;064109010100f80420cb1fc9da`.
 
-This way with VS2/300 protocol the raw mode is slightly faster since it is not required to wait for 'eot_timeout' to determine the end of the telegram. With VS1/KW protocol there is no difference since KW spec does not include lenght info. Accordingly with VS1 the only return codes are 01 for success or FF if no reception at all within `fullraw_timeout` or AC if the from_hex conversion fails.
+This way with VS2/300 protocol the raw mode is slightly faster since it is not required to wait for 'eot_timeout' to determine the end of the telegram. With VS1/KW protocol there is no difference since KW spec does not include lenght info. Accordingly with VS1 the only return codes are 01 for success or FF if no reception at all within `fullraw_timeout`.
 
 
 # Action Commands
 
-Special commands to be sent to `/cmnd` topic with MQTT or directly with TCP in order to achive certain actions with the Optolink-Splitter, not / rather than with the connected device:
+Special commands to be sent to `/cmnd` topic with MQTT or with TCP in order to achive certain actions with the Optolink-Splitter, not / rather than with the connected device:
 
 - `forcepoll` triggers polling if not active
 - `resetrecent` resets the _mqtt_no_redundant_ filter
