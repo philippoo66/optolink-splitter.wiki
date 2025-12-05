@@ -146,7 +146,7 @@ a hex byte string without leading '0x'
 
 ## Function Request
 
-`<command>; <fctcode>; <addr>; <reqlen> [; data [; protid]]`
+`<command>; <fctcode>; <addr>; <length> [; data [; protid]]`
 
 This is used to perform (even) special requests such as Remote_Procedure_Call, PROZESS_READ/WRITE, ... . Also the Protocol/Message Identifier might get altered. For details see [VS2 Message Format](https://github.com/sarnau/InsideViessmannVitosoft/blob/main/VitosoftCommunication.md#vs2-message-format).
 
@@ -154,8 +154,33 @@ This is used to perform (even) special requests such as Remote_Procedure_Call, P
 
 may be `request` or short `req`
 
+### fctcode
 
-{tbc}
+type: int
+
+the function code to be performed. see [VS2 Message Format](https://github.com/sarnau/InsideViessmannVitosoft/blob/main/VitosoftCommunication.md#vs2-message-format)
+
+### address
+
+type: int
+
+is the address used with the function request. Can get entered as hex (leading '0x') or decimal.
+
+### length
+
+type: int
+
+is the data lenght related to the function request. may be the lenght of the transmitted data.
+
+### data 
+
+a hex byte string without leading '0x'
+
+### protid
+
+type: int
+
+Protocol|Message Identifier, see [VS2 Message Format](https://github.com/sarnau/InsideViessmannVitosoft/blob/main/VitosoftCommunication.md#vs2-message-format)
 
 
 ## Response to Requests
@@ -167,7 +192,7 @@ may be `request` or short `req`
 - 01=success
 - 03=ErrMsg, 15=NACK, 20=UnknB0_Err, 41=STX_Err, FD=PlLen_Err, FE=CRC_Err, FF=TimeOut, AA=HandleLost, AB=NoMorePollItem (all hex)
 
-data in case of 03 - ErrMsg (as known):
+value in case of 03 - ErrMsg (as known):
 * 0x01: invalid address
 * 0x04: invalid length
 * 0x21: value out of bounds
