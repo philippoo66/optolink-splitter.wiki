@@ -150,6 +150,8 @@ a hex byte string without leading '0x'
 
 This is used to perform (even) special requests such as Remote_Procedure_Call, PROZESS_READ/WRITE, ... . Also the Protocol/Message Identifier might get altered. For details see [VS2 Message Format](https://github.com/sarnau/InsideViessmannVitosoft/blob/main/VitosoftCommunication.md#vs2-message-format).
 
+The Function Request is implemented only with VS2 protocol. With VS1 raw is easy to use.
+
 ### command
 
 may be `request` or short `req`
@@ -174,7 +176,7 @@ is the data lenght related to the function request. may be the lenght of the req
 
 ### data 
 
-a hex byte string without leading '0x'
+a hex byte string without leading '0x'. may be empty.
 
 ### protid
 
