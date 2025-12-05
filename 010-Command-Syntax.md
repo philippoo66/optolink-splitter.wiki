@@ -42,9 +42,9 @@ type: This parameter can be a number (int, float) or a string.
   - `'unixtime'`: bytes interpreted as Unix timestamp
   - `'utf8'`: bytes interpreted as utf8 string 
   - `'bool'` retunrs _True_ if val != 0 else _False_
-  - `'boolinv'` returns True if val == 0 else False
+  - `'boolinv'` returns _True_ if val == 0 else _False_
   - `'onoff'` retunrs _ON_ if val != 0 else _OFF_
-  - `'offon'` returns ON if val == 0 else OFF
+  - `'offon'` returns _ON_ if val == 0 else _OFF_
   - `'bin'` returns data binary according to data/byte length
   - `'f:<frmt>'` allows to specify any format accepted in a f" clause
 
