@@ -103,7 +103,7 @@ These commands can get used to request reading or writing of values from/to your
 
 The whole command always is a string. Command items/parts are sperated by `;`. 
 
-Since it is already a string, ommit further `'` or `"` (even those will be erased on reception). Also empty spaces or line breaks get erased on reception. 
+Since it is already a string, ommit further `'` or `"` (even those will be erased on reception). Also blanks or line breaks get erased on reception. 
 
 ## Read Requests
 
