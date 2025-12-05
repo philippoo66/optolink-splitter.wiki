@@ -149,15 +149,14 @@ a hex byte string without leading '0x'
 ### return_code
 
 - 01=success
-- 03=ErrMsg, 15=NACK, 20=UnknB0_Err, 41=STX_Err, FD=PlLen_Err, FE=CRC_Err, FF=TimeOut (all hex) <br>
-  AA=HandleLost, AB=NoMorePollItem, AC=RawFromHexConvErr 
+- 03=ErrMsg, 15=NACK, 20=UnknB0_Err, 41=STX_Err, FD=PlLen_Err, FE=CRC_Err, FF=TimeOut, AA=HandleLost, AB=NoMorePollItem (all hex)
 
 data in case of 03 - ErrMsg (as known):
 * 0x01: invalid address
 * 0x04: invalid length
 * 0x21: value out of bounds
 
-writing a read only value is ignored, does not return an error.
+writing a read only value may be ignored, might not return an error.
 
 ### address
 
