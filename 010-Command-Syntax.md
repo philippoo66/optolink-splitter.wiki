@@ -39,8 +39,10 @@ type: This parameter can be a number (int, float) or a string.
 
   - `'raw'`: value gets returned as hex byte string without leading '0x'
   - `'vdatetime'`: 'stupid' Viessmann date/time (w. Vitodens)
+  - `'vcaldatetime'`: 'stupid' Viessmann date/time (w. Vitocal)
   - `'unixtime'`: bytes interpreted as Unix timestamp
   - `'utf8'`: bytes interpreted as utf8 string 
+  - `'utf16'`: bytes interpreted as utf16 string 
   - `'bool'` retunrs _True_ if val != 0 else _False_
   - `'boolinv'` returns _True_ if val == 0 else _False_
   - `'onoff'` retunrs _ON_ if val != 0 else _OFF_
@@ -184,7 +186,6 @@ type: int, default: 0x00
 
 Protocol|Message Identifier, see [VS2 Message Format](https://github.com/sarnau/InsideViessmannVitosoft/blob/main/VitosoftCommunication.md#vs2-message-format)
 
-<br>
 
 ## Response to Requests
 
