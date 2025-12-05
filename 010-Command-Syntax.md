@@ -91,9 +91,6 @@ In case poll_cycle is 0, the item gets polled only once on the first cycle and i
     (50, "cop", 0x1680, 1, 0.1),
     (0, "Herstellnummer_Kessel", 0xf010, 16, 'utf8'),
 
-    # use of poll_cycle feature
-    (50, "cop", 0x1680, 1, 0.1),
-
     # sub-topic example
     ("WP_HK1/Zirkulation", 0x0490, 1, 'bool'),
     ("WP_HK1/Vorlauftemp", 0x16B2, 2, 0.1, False),
