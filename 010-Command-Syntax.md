@@ -12,7 +12,8 @@ These items get polled cyclicly (frequency: `poll_interval`) and get published t
 
 type: string
  
-is the name of the datapoint which will get published to MQTT as `{dpname}`.
+is the name of the datapoint which will get published to MQTT as `{dpname}`. Better avoid blanks etc.<br>
+A slash ('/') creates a new topic tree level, might get used for grouping.
 
 ### address
 
@@ -33,7 +34,7 @@ parameter is optional. If ommitted value will get returned as hex byte string wi
 
 type: This parameter can be a number (int, float) or a string. 
 
-* In case of a **number** the read data will get mutiplied by the given scale value.
+* In case of a **number** the read data will get mutiplied by the given scale value and returned as decimal number. So use 1 to show decimal instead of hex. 
 
 * In case of a **string**, the following options are implemented:
 
@@ -61,30 +62,34 @@ If ByteBit Filter is used, the item tuple may expand to
 
 type: bool
 
-defines if numerical data will get converted signed or unsigned. `True` and `true` interpreted as True, anything else interpreted as False (default if ommited)
+defines if numerical data will get converted signed (FF=-1) or unsigned (FF=255). `True` and `true` interpreted as True, anything else interpreted as False (default if ommited)
 
 ### poll_cycle
 
 type: int
 
-up from version 1.2.0.0 there is an optional entry to allow the item getting polled only every x-th poll cycle.
+since version 1.2.0.0 there is an optional entry to allow the item getting polled only every x-th poll cycle.
 
-In case poll_cycle is 0, the item gets polled only on the first cycle and is removed from poll list afterwards. 
+In case poll_cycle is 0, the item gets polled only once on the first cycle and is removed from poll list afterwards. 
 
 
 ## Examples
-
+    
+    # scaling values
     ("AussenTemp", 0x0800, 2, 0.1, True),
     ("Betriebsstunden", 0x08A7, 4, 2.7777778e-4, False),  # 1/3600
 
-    ("Frostgefahr, aktuelle RTS etc", 0x2500, 22, 'b:0:21::raw'),
-    ("Frostgefahr", 0x2500, 22, 'b:16:16::raw'),
+    # use of ByteBit Filter; read once - derive all
+    ("Frostgefahr", 0x2500, 22, 'b:16', 'bool'),
     ("RTS_akt", 0x2500, 22, 'b:12:13', 0.1, False),
 
+    # hex or decimal writing
     ("DeviceIdent", 0xf8, 8),
     ("DeviceIdent", 248, 8),
 
+    # use of poll_cycle feature
     (50, "cop", 0x1680, 1, 0.1),
+    (0, "Herstellnummer_Kessel", 0xf010, 16, 'utf8'),
 
 # Command Syntax for Requests via MQTT and TCP/IP
 
