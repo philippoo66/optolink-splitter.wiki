@@ -1,3 +1,47 @@
+## Version 1.8.3.0
+thanks to @EarlSneedSinclair!
+### Add MQTT TLS support (optional)
+### Summary
+
+This PR adds an optional TLS/SSL mode for the MQTT client.
+
+### What changed
+
+- **MQTT TLS support** additional settings:
+  - `mqtt_tls_enable` enables MQTT over TLS
+  - `mqtt_tls_skip_verify` disables TLS certificate *and* hostname verification (intended for self-signed / lab setups)
+  - `mqtt_tls_ca_certs` sets an optional CA bundle path (when `None`, the OS CA store is used)
+  - `mqtt_tls_certfile` / `mqtt_tls_keyfile` set optional client certificate/key paths for mTLS (when `None`, no client cert is used)
+- **Settings aligned with the existing config style**:
+  - `mqtt = "host:port"` remains the broker address format (e.g. `:1883` for plain MQTT, `:8883` for MQTT over TLS)
+  - `mqtt_user = "<user>:<pwd>"` enables username/password authentication
+
+### Tested
+
+Validated connectivity against a Mosquitto broker using:
+- plain MQTT (1883)
+- MQTT over TLS (8883), including self-signed certificates with skip-verify enabled
+
+### Request for testing
+
+If anyone can test this on their setup, that would be great:
+
+- **Plain MQTT (1883)** with `mqtt_tls_enable = False`
+- **MQTT over TLS (8883)** with `mqtt_tls_enable = True`
+  - Public CA-signed certs (`mqtt_tls_ca_certs = None`, `mqtt_tls_skip_verify = False`)
+  - Self-signed certs (`mqtt_tls_skip_verify = True`)
+- Optional: **mTLS** using `mqtt_tls_certfile` + `mqtt_tls_keyfile`
+
+**Changes in settings_ini**:<br>
+see "What changed - additional settings"
+
+18.12.2025
+
+## Version 1.8.2.0
+- request command implemented: allows requests other than virtual_read and virtual_write
+- ä, ö, ü eliminated
+- minors
+
 ## Version 1.8.1.2
 - 'special commands' implemented also with TCP
 - exception "non-hexadecimal number..." with fullraw commands captured
