@@ -38,7 +38,7 @@ see "What changed - additional settings"
 18.12.2025
 
 ## Version 1.8.2.0
-- request command implemented: allows requests other than virtual_read and virtual_write
+- fuction request command implemented: allows requests other than virtual_read and virtual_write. see https://github.com/philippoo66/optolink-splitter/wiki/010-Command-Syntax#function-request
 - ä, ö, ü eliminated
 - minors
 
