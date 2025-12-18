@@ -1,5 +1,5 @@
 ## Version 1.8.3.0
-thanks to @EarlSneedSinclair!
+thanks to @EarlSneedSinclair ! 
 ### Add MQTT TLS support (optional)
 ### Summary
 
