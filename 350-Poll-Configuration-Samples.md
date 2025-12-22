@@ -86,7 +86,7 @@ HK1: Radiators and Underfloor heating + Domestic hot water
 
 The poll-list contains all datapoints i found. A subset is in use with German names.
 
-[poll_list.py.txt](https://github.com/user-attachments/files/24291624/poll_list.py.txt)
+[poll_list.py.txt](https://github.com/user-attachments/files/24291701/poll_list.py.txt)
 
 # Vitocaldens Hybrid Heaters 
 
