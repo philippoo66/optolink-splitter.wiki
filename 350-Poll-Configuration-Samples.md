@@ -79,6 +79,15 @@ With the items in the polling list a Lovelace Picture elements card can be popul
 
 [entities.json.txt](https://github.com/user-attachments/files/18428692/entities.json.txt)
 
+### Vitocal 200-G BWC 201.B08 of @matthias-oe
+device-ID: 0x00F8;204b014700000510
+
+HK1: Radiators and Underfloor heating + Domestic hot water 
+
+The poll-list contains all datapoints i found. A subset is in use with German names.
+
+[poll_list.py.txt](https://github.com/user-attachments/files/24291477/poll_list.py.txt)
+
 
 # Vitocaldens Hybrid Heaters 
 
