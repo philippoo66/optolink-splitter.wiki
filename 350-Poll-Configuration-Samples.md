@@ -86,8 +86,7 @@ HK1: Radiators and Underfloor heating + Domestic hot water
 
 The poll-list contains all datapoints i found. A subset is in use with German names.
 
-[poll_list.py.txt](https://github.com/user-attachments/files/24291477/poll_list.py.txt)
-
+[poll_list.py.txt](https://github.com/user-attachments/files/24291624/poll_list.py.txt)
 
 # Vitocaldens Hybrid Heaters 
 
@@ -97,7 +96,7 @@ device-ID f8: 204d 0411 0000 0442, f0: 01; CU401B_S
 1 heating circuit for underfloor heating without mixer, eebus attached vitocharge VX3,  Air Well Außeneinheit
 
 
-[poll_list.py.txt](https://github.com/user-attachments/files/18378668/poll_list.py.txt)
+
 
 # Vitodens & Vitocrossal Gas Heaters
 ## Vitodens 200
