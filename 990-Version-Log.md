@@ -1,3 +1,8 @@
+## Version 1.8.4.0
+- intermediate module `settings.py` implemented for more flexibility. It allows missing entries in settings ini (default value used in case), also allows easy switching to another kind of settings file by changing the `SETTINGS_OBJ` 
+
+01.01.2026
+
 ## Version 1.8.3.0
 thanks to @EarlSneedSinclair ! 
 ### Add MQTT TLS support (optional)
