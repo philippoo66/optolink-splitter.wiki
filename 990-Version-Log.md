@@ -1,5 +1,5 @@
 ## Version 1.8.4.2
-- changed to class `c_settings_adapter.py`. allows settings applied from any given module and later overwrite from somewhere. getattr() only performed when set_settings() called.
+- changed to class `c_settings_adapter.py`. allows settings applied from any given module and/or later overwrite from somewhere. getattr() only performed when set_settings() called.
 
 03.01.2026
 
