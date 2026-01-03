@@ -1,5 +1,10 @@
+## Version 1.8.4.2
+- changed to class `c_settings_adapter.py`. allows settings applied from any given module and later overwrite from somewhere. getattr() only performed when set_settings() called.
+
+03.01.2026
+
 ## Version 1.8.4.0
-- intermediate module `settings.py` implemented for more flexibility. It allows missing entries in settings ini (default value used in case), also allows easy switching to another kind of settings file by changing the `SETTINGS_OBJ` 
+- intermediate module `settings_adapter.py` implemented for more flexibility. It allows missing entries in settings ini (default value used in case), also allows easy switching to another kind of settings file by changing the `SETTINGS_OBJ` 
 
 01.01.2026
 
