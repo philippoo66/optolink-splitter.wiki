@@ -1,6 +1,6 @@
 ## Version 1.9.1.0
-- once-only items (poll_cycle==0) kept in poll_list, get read on `forcepoll` (and after 479001600 cycles ;-)
-- `forcepoll` and `reloadpoll` always possible, if necessary get delayed until current cycle done 
+- once-only items (poll_cycle=0) kept in poll_list, get read initially and on `forcepoll` (and after 479001600 cycles ;-)
+- `forcepoll` and `reloadpoll` always possible, if necessary get delayed until current cycle completed
 
 05.01.2026
 
