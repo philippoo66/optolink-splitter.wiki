@@ -3,6 +3,7 @@ thanks to @matthias-oe, @EarlSneedSinclair!
 - HA entity stuff redone, poll list definition included
 - Splitter stats published on MQTT
 - commands _reloadpoll_, _reloadini_ implemented
+- settigs_ini.py, poll_list.py, ha_shared_config.py now as .example to avoid overwriting active configurations
 
 05.01.2026
 
