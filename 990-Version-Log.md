@@ -1,3 +1,11 @@
+## Version 1.9.0.1
+thanks to @matthias-oe, @EarlSneedSinclair!
+- HA entity stuff redone, poll list definition included
+- Splitter stats published on MQTT
+- command _reloadini_
+
+05.01.2026
+
 ## Version 1.8.4.2
 - changed to class `c_settings_adapter.py`. 
 - allows settings applied from any given module and/or later overwrite from somewhere to be prepared for yaml etc parsers
