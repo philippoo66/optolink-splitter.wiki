@@ -7,7 +7,7 @@ The "poll" arrays contained within the device_config consist of the well known p
 
 `(<poll_cycle>, <name>, <address>, <length> [, <scale/type> [, <signed>]])`
 
-The name `<name>` and `<address>` of the poll_items are used to generate the HA entity **unique_id** {name}_{address}, while the HA **name** is created directly from the '<name>' by replacing underscores with spaces and converting the result to title case using the Python function title.
+The name `<name>` and `<address>` of the poll_items are used to generate the HA entity **unique_id** {name}_{address}, while the HA **name** is created directly from the `<name>` by replacing underscores with spaces and converting the result to title case using the Python function title.
 
 ## device
 The HA MQTT device is identified by name, model, and manufacturer
