@@ -1,8 +1,8 @@
-## Version 1.9.0.1
+## Version 1.9.0.2
 thanks to @matthias-oe, @EarlSneedSinclair!
 - HA entity stuff redone, poll list definition included
 - Splitter stats published on MQTT
-- command _reloadini_
+- commands _reloadpoll_, _reloadini_ implemented
 
 05.01.2026
 
