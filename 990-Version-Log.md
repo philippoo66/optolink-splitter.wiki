@@ -64,14 +64,14 @@ see "What changed - additional settings"
 - minors
 
 ## Version 1.8.1.2
-- 'special commands' implemented also with TCP
+- 'action commands' implemented also with TCP
 - exception "non-hexadecimal number..." with fullraw commands captured
 - minors
 
 04.11.2025
 
 ## Version 1.8.1.0
-- 'special commands' implemented, mechnism currently with mqtt only (existing TCP commands unaffected) <br>
+- 'action commands' implemented, mechnism currently with mqtt only (existing TCP commands unaffected) <br>
    _will get applied to tcp also sooner or later, but the response mecanism is issue up to now._
   - `forcepoll` triggers polling if not active
   - `resetrecent` resets the _mqtt_no_redundant_ filter
