@@ -8,6 +8,7 @@
 thanks to @matthias-oe, @EarlSneedSinclair!
 - **HA entity stuff redone, poll list definition included**
 - Splitter stats published on MQTT
+- `poll_interval` taken from poll list module if found there
 - action commands `reloadpoll`, `reloadini` implemented to change configs on the fly
 - settigs_ini.py, poll_list.py, ha_shared_config.py now as _.example_ to avoid overwriting active configurations when updating
 
