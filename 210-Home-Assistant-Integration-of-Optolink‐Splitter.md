@@ -1,3 +1,15 @@
+##Preface
+
+Since version 1.9 there are two ways to create entities:
+
+1. Define the desired entities in `homeassistant_entities.json` and run `homeassistant_create_entities.py`. This is described in this chapter. It requires `homeassistant_entities.json` built more or less 'in parallel' to the poll items list, taken from poll_list.py or settings_ini.py. 
+There are some 'pairs' of poll_list.py/homeassistant_entities.json available in [350 Poll Configuration Samples](https://github.com/philippoo66/optolink-splitter/wiki/350-Poll-Configuration-Samples).
+
+2. Entities and poll items list together defined in `ha_shared_config.py` and run `ha_publish.py`. This is described in [211 Alternative Home Assistant Integration](https://github.com/philippoo66/optolink-splitter/wiki/211-Alternative-Home-Assistant-Integration)
+
+
+## Home Assistant Integration
+
 As Optolink-Splitter makes use of MQTT it is relatively easy to integrate it with Home Assistant or any other Smart Home system for that matter. Determining which datapoints are most relevant, and accessible, for your use is the most difficult part.
 
 Integrating with Home Assistant can be done by defining the sensors and controls in the configuration file under the mqtt: heading and the binary_sensor:, sensor:, switch: and climate: sub-headings. This is the most basic way, but not very user friendly, as YAML formatting is quit strict and access to the configuration folder .homeassistant is not always guaranteed.
