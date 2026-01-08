@@ -1,4 +1,4 @@
-##Preface
+## Preface
 
 Since version 1.9 there are two ways to create entities:
 
