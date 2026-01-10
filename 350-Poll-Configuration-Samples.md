@@ -4,7 +4,7 @@
 
 `entities.json` files are meant to get used with create_entities.py script for creating the entities in Home Assistant according to the related `poll_list.py` 
 
-_**Always name/rename files to/from (add/remove extension) .txt since .py and .json are not supported.**_
+~_**Always name/rename files to/from (add/remove extension) .txt since .py and .json are not supported.**_~ today it's working...
 
 # Vitocal Heatpumps
 ## Vitocal Monobloc Air-source heatpumps (Vitocal xxx-A)
