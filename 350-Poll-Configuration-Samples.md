@@ -95,6 +95,7 @@ device-ID f8: 204d 0411 0000 0442, f0: 01; CU401B_S
 
 1 heating circuit for underfloor heating without mixer, eebus attached vitocharge VX3,  Air Well Außeneinheit
 
+[poll_list.py](https://github.com/user-attachments/files/24544640/poll_list.py)
 
 
 
@@ -108,7 +109,7 @@ device-ID f8: 20CB 1FC9 0000 0114, f0: 01; VScotHO1_200_01
 
 [poll_list.py.txt](https://github.com/user-attachments/files/18377993/poll_list.py.txt)
 
-..........................................................................................................................................................................................................................................................
+......................................................
 ### Vitodens 300-W B3HB 26kW with 2 heating circuits of @pirx7
 warm water heating is not used
 
