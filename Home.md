@@ -1,4 +1,4 @@
-**[Version Log](https://github.com/philippoo66/optolink-splitter/wiki/990-Version-Log)**
+**What's new?! - [Version Log](https://github.com/philippoo66/optolink-splitter/wiki/990-Version-Log)**
 
 Welcome to the optolink-splitter wiki! [Einführungsvideo](https://youtu.be/95WIPFBxMsc)
 
