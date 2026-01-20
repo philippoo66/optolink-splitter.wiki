@@ -20,9 +20,9 @@ This pull request introduces a major new feature: user-friendly MQTT `/set` topi
 20.01.2026
 
 ## Version 1.9.1.2
-- MQTT client-id made as `"olswitch_" + settings.mqtt_topic` to allow multiple switches running.
+- MQTT client-id made as `"olswitch_" + settings.mqtt_topic` to allow multiple switches (instannces) running.
 
-13.01.26
+13.01.2026
 
 ## Version 1.9.1.1
 - once-only items (poll_cycle=0) kept in poll_list, get read initially and on `forcepoll` (and after 479001600 cycles ;-)
