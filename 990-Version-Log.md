@@ -1,3 +1,24 @@
+## Version 1.10.0.0
+
+This pull request introduces a major new feature: user-friendly MQTT `/set` topics for writing values to datapoints, along with improved deployment and installation scripts, and code quality tooling. The new `/set` topic feature allows users to write values in the same format as they are published, making integration with systems like Home Assistant much simpler. The deployment process is streamlined with new scripts, and code quality is improved with Flake8 configuration.
+
+***User-Friendly MQTT /set Topics:***
+
+* Added support for writing to datapoints using `{mqtt_topic}/{datapoint_name}/set` topics, accepting values in the same format as published (e.g., `ON`, `OFF`, `21.5`), with automatic conversion and scaling. This includes robust handling for boolean, numeric, and raw integer types, and integrates with the polling and command queue system. (`mqtt_util.py`, `README.md`, `MQTT_SET_TOPICS.md`) [[1]](diffhunk://#diff-7b438bd7ca0a716505ede4216d38279b313878cc67029a28139fb1cce15a4675R39-R241) [[2]](diffhunk://#diff-adc6b624d9d80fd0792d86c4c1276c5ee1b8fb052ddda7186b63a9189cf152d1R1-R220) [[3]](diffhunk://#diff-b335630551682c19a781afebcf4d07bf978fb1f8ac04c6bf87428ed5106870f5R11-R12) [[4]](diffhunk://#diff-b335630551682c19a781afebcf4d07bf978fb1f8ac04c6bf87428ed5106870f5R39) [[5]](diffhunk://#diff-b335630551682c19a781afebcf4d07bf978fb1f8ac04c6bf87428ed5106870f5R165-R192)
+
+* Comprehensive documentation for the new `/set` topic feature, including usage examples, Home Assistant integration, technical details, troubleshooting, and migration guide. (`MQTT_SET_TOPICS.md`, `README.md`) [[1]](diffhunk://#diff-adc6b624d9d80fd0792d86c4c1276c5ee1b8fb052ddda7186b63a9189cf152d1R1-R220) [[2]](diffhunk://#diff-b335630551682c19a781afebcf4d07bf978fb1f8ac04c6bf87428ed5106870f5R11-R12) [[3]](diffhunk://#diff-b335630551682c19a781afebcf4d07bf978fb1f8ac04c6bf87428ed5106870f5R39) [[4]](diffhunk://#diff-b335630551682c19a781afebcf4d07bf978fb1f8ac04c6bf87428ed5106870f5R165-R192)
+
+**Deployment and Installation Improvements:**
+
+* Added a new `deploy.sh` script to automate deployment to a remote host, including file synchronization, remote environment setup, and installation. (`deploy.sh`)
+* Added a new `install.sh` script for robust installation on the target system, including user/group management, virtual environment setup, dependency installation, and systemd service configuration. (`install.sh`)
+
+***Code Quality:***
+
+* Added a `.flake8` configuration file to enforce code style and per-file ignores, improving code consistency. (`.flake8`)
+
+20.01.2026
+
 ## Version 1.9.1.2
 - MQTT client-id made as `"olswitch_" + settings.mqtt_topic` to allow multiple switches running.
 
