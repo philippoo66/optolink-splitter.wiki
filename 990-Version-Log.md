@@ -28,10 +28,10 @@ This pull request introduces a major new feature: user-friendly MQTT `/set` topi
 * Comprehensive documentation for the new `/set` topic feature, including usage examples, Home Assistant integration, technical details, troubleshooting, and migration guide. (`MQTT_SET_TOPICS.md`, `README.md`) [[1]](diffhunk://#diff-adc6b624d9d80fd0792d86c4c1276c5ee1b8fb052ddda7186b63a9189cf152d1R1-R220) [[2]](diffhunk://#diff-b335630551682c19a781afebcf4d07bf978fb1f8ac04c6bf87428ed5106870f5R11-R12) [[3]](diffhunk://#diff-b335630551682c19a781afebcf4d07bf978fb1f8ac04c6bf87428ed5106870f5R39) [[4]](diffhunk://#diff-b335630551682c19a781afebcf4d07bf978fb1f8ac04c6bf87428ed5106870f5R165-R192)
 
 **Attention: Threading/Timing Issue**
-- The `/set` command is received in the MQTT client thread. It is converted to a `write;...` command which is added to the MQTT command queue, and a 1-second delayed forche_refresh of the according poll item gets schedduled. 
+- The `/set` command is received in the MQTT client thread. It is converted to a `write;...` command which is added to the MQTT command queue, and a 1-second delayed force_refresh of the according poll item gets schedduled. 
 - There may already be one or more other commands in the queue which will get performed prior.
-- There are 3 'tasks' in the main loop (poll item, MQTT request, TCP request) running in another thread, one of them is to perform one command of the mqtt command queue. Each task may be followed by a Vitoconnect request. So there are possibly up to 6 Optolink communication cycles in on main loop run (probably even more due to some utiliy or plug-in).
-- Each Optolink comm cycle takes about 50ms plus ol_breath so the 1 second delay to refresh _may_ be not enough...
+- There are 3 'tasks' in the main loop (poll item, MQTT request, TCP request) running in another thread, one of them is to perform one command of the mqtt command queue. Each task may be followed by a Vitoconnect request. So there are possibly up to 6 Optolink communication cycles in one main loop run (probably even more due to some utiliy or plug-in).
+- Each Optolink comm cycle takes about 30-50ms plus ol_breath, so the 1 second delay to refresh _may_ be not sufficient...
 
 
 ***Deployment and Installation Improvements:***
