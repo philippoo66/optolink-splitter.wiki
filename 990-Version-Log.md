@@ -16,6 +16,8 @@ log_optolink = False               # Enable logging of Optolink rx+tx communicat
 
 ## Version 1.10.0.0
 
+thank you @manuboek!
+
 This pull request introduces a major new feature: user-friendly MQTT `/set` topics for writing values to datapoints, along with improved deployment and installation scripts, and code quality tooling. The new `/set` topic feature allows users to write values in the same format as they are published, making integration with systems like Home Assistant much simpler. The deployment process is streamlined with new scripts, and code quality is improved with Flake8 configuration.
 
 ***User-Friendly MQTT /set Topics:***
