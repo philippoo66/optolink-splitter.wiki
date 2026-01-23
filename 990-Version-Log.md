@@ -3,7 +3,7 @@
 - optional logging of Optolink data trafic implemented. Set `log_optolink = True` in settings_ini -> `optolink.log` gets written.<br>
   `c_LoggingSerial.py` (wrapper for serial.Serial) and `c_LoggerUtil.py` implemented for it.
 - use `python3 optolog_nice.py` to convert optolink.log into a better readable format (`optolink_nice.log`).
-- increased size of optolinkvs2_switch.log from 20kB to 10MB 
+- increased size of `optolinkvs2_switch.log` from 20kB to 10MB 
 
 **Changes in settings_ini**:<br>
 entries added:
