@@ -29,7 +29,7 @@ This pull request introduces a major new feature: user-friendly MQTT `/set` topi
 **Attention: Threading/Timing Issue**
 - The `/set` command is received in the MQTT client thread. Is is converted to a `write;...` command which is added to the command queue and a 1-second delayed refresh of the according poll item gets schedduled. 
 - There may already be one or more other commands in the queue which will get performed prior.
-- There are 3 'tasks' in the main loop (poll item, MQTT request, TCP request), one of them is to perform one command of the mqtt command queue. Each task may be followed by a Vitoconnect request. So there are possibly up to 6 Optolink communication cycles in on main loop run (probably even more due to some utiliy or plug-in).
+- There are 3 'tasks' in the main loop (poll item, MQTT request, TCP request) running in another thread, one of them is to perform one command of the mqtt command queue. Each task may be followed by a Vitoconnect request. So there are possibly up to 6 Optolink communication cycles in on main loop run (probably even more due to some utiliy or plug-in).
 - Each Optolink comm cycle takes about 50ms plus ol_breath so the 1 second delay to refresh _may_ be not enough...
 
 
