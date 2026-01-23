@@ -1,3 +1,19 @@
+## Version 1.10.1.0
+
+- optional logging of Optolink data trafic implemented. Set `log_optolink = True` in settings_ini -> `optolink.log` gets written.<br>
+  `c_LoggingSerial.py` (wrapper for serial.Serial) and `c_LoggerUtil.py` implemented for it.
+- use `python3 optolog_nice.py` to convert optolink.log into a better readable format (`optolink_nice.log`).
+- increased size of optolinkvs2_switch.log from 20kB to 10MB 
+
+**Changes in settings_ini**:<br>
+entries added:
+```
+log_optolink = False               # Enable logging of Optolink rx+tx communication (default: False)
+```
+
+
+22.01.2026
+
 ## Version 1.10.0.0
 
 This pull request introduces a major new feature: user-friendly MQTT `/set` topics for writing values to datapoints, along with improved deployment and installation scripts, and code quality tooling. The new `/set` topic feature allows users to write values in the same format as they are published, making integration with systems like Home Assistant much simpler. The deployment process is streamlined with new scripts, and code quality is improved with Flake8 configuration.
@@ -8,7 +24,14 @@ This pull request introduces a major new feature: user-friendly MQTT `/set` topi
 
 * Comprehensive documentation for the new `/set` topic feature, including usage examples, Home Assistant integration, technical details, troubleshooting, and migration guide. (`MQTT_SET_TOPICS.md`, `README.md`) [[1]](diffhunk://#diff-adc6b624d9d80fd0792d86c4c1276c5ee1b8fb052ddda7186b63a9189cf152d1R1-R220) [[2]](diffhunk://#diff-b335630551682c19a781afebcf4d07bf978fb1f8ac04c6bf87428ed5106870f5R11-R12) [[3]](diffhunk://#diff-b335630551682c19a781afebcf4d07bf978fb1f8ac04c6bf87428ed5106870f5R39) [[4]](diffhunk://#diff-b335630551682c19a781afebcf4d07bf978fb1f8ac04c6bf87428ed5106870f5R165-R192)
 
-**Deployment and Installation Improvements:**
+**Attention: Threading/Timing Issue**
+- The `/set` command is received in the MQTT client thread. Is is converted to a `write;...` command which is added to the command queue and a 1-second delayed refresh of the according poll item gets schedduled. 
+- There may already be one or more other commands in the queue which will get performed prior.
+- There are 3 'tasks' in the main loop (poll item, MQTT request, TCP request), one of them is to perform one command of the mqtt command queue. Each task may be followed by a Vitoconnect request. So there are possibly up to 6 Optolink communication cycles in on main loop run (probably even more due to some utiliy or plug-in).
+- Each Optolink comm cycle takes about 50ms plus ol_breath so the 1 second delay to refresh _may_ be not enough...
+
+
+***Deployment and Installation Improvements:***
 
 * Added a new `deploy.sh` script to automate deployment to a remote host, including file synchronization, remote environment setup, and installation. (`deploy.sh`)
 * Added a new `install.sh` script for robust installation on the target system, including user/group management, virtual environment setup, dependency installation, and systemd service configuration. (`install.sh`)
