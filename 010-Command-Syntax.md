@@ -1,6 +1,6 @@
 # Command Syntax for polling items
 
-see [here](https://github.com/philippoo66/optolink-splitter/wiki/300-Source-of-poll-list-and-poll-interval) for where the poll_items list is taken from!
+see [300-Source-of-poll-list-and-poll-interval](https://github.com/philippoo66/optolink-splitter/wiki/300-Source-of-poll-list-and-poll-interval) for where the poll_items list is taken from!
 
 `poll_items` is a list of tuples where you could add your poll items to. 
 
@@ -74,7 +74,7 @@ since version 1.2.0.0 there is an optional entry to allow the item getting polle
 
 In case poll_cycle is 0, the item gets polled only once on the first cycle and on [command `forcepoll`](https://github.com/philippoo66/optolink-splitter/wiki/010-Command-Syntax#action-commands).
 
-You may define constants to group items to certain poll intervalls. Add as many definitions to your listmodule (poll_list.py, ha_shared_config.py or settings_ini.py - whichever you're using) as you like:
+You may define constants to group items to certain poll intervalls. Add as many definitions to your listmodule (poll_list.py, ha_shared_config.py or settings_ini.py - [whichever you're using](https://github.com/philippoo66/optolink-splitter/wiki/300-Source-of-Poll-List-and-Poll-Interval)) as you like:
  
 ```
 # add those constants definitions by yourself
