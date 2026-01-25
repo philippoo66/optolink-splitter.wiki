@@ -1,4 +1,6 @@
-# Command Syntax for polling items in settings_ini
+# Command Syntax for polling items
+
+see [here](https://github.com/philippoo66/optolink-splitter/wiki/300-Source-of-poll-list-and-poll-interval) for where the poll_items list is taken from!
 
 `poll_items` is a list of tuples where you could add your poll items to. 
 
@@ -70,7 +72,29 @@ type: int
 
 since version 1.2.0.0 there is an optional entry to allow the item getting polled only every x-th poll cycle.
 
-In case poll_cycle is 0, the item gets polled only once on the first cycle and is removed from poll list afterwards. 
+In case poll_cycle is 0, the item gets polled only once on the first cycle and is removed from poll list afterwards.
+
+You may define constants to group items to certain poll intervalls:
+ 
+```
+ONCEONLY = 0
+# ALWAYS = 1  <- same as ommiting poll_cycle 
+FREQUENTLY = 2
+SOMETIMES = 30
+RAREYL = 3600
+
+poll_interval = 30
+poll_items = [
+    (ONCEONLY, "device_ident", 0xf8, 8),
+    (ONCEONLY, "WPR3_Raumsolltemp_HK1", 2, 0.1),   # this is a /set item !-)
+    (RAREYL,"scop_hk2", 0x1681, 1, 0.1, False),
+    (RAREYL,"scop_ww", 0x1682, 1, 0.1, False),
+    (SOMETIMES, "outside_temperature", 0x0101, 2, 0.1, True),
+    (SOMETIMES, "sk_pumpe_rpm", 0xB421, 2, 1, False),
+    ("compressor_power", 0xB423, 2, 1, False),     # this gets polled each cycle
+    ...
+]
+```
 
 
 ## Examples
