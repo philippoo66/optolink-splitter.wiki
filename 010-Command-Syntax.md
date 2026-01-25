@@ -74,7 +74,7 @@ since version 1.2.0.0 there is an optional entry to allow the item getting polle
 
 In case poll_cycle is 0, the item gets polled only once on the first cycle and is removed from poll list afterwards.
 
-You may define constants to group items to certain poll intervalls:
+You may define constants to group items to certain poll intervalls. Add as many definitions to your listmodule as you like:
  
 ```
 ONCEONLY = 0
@@ -84,6 +84,7 @@ SOMETIMES = 30
 RAREYL = 3600
 
 poll_interval = 30
+
 poll_items = [
     (ONCEONLY, "device_ident", 0xf8, 8),
     (ONCEONLY, "WPR3_Raumsolltemp_HK1", 2, 0.1),   # this is a /set item !-)
