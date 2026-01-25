@@ -74,7 +74,7 @@ since version 1.2.0.0 there is an optional entry to allow the item getting polle
 
 In case poll_cycle is 0, the item gets polled only once on the first cycle and is removed from poll list afterwards.
 
-You may define constants to group items to certain poll intervalls. Add as many definitions to your listmodule as you like:
+You may define constants to group items to certain poll intervalls. Add as many definitions to your listmodule (poll_list.py, ha_shared_config.py or settings_ini.py - whichever you're using) as you like:
  
 ```
 # add those constants definitions by yourself
