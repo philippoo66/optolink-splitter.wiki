@@ -1,6 +1,6 @@
 ## Poll List
 
-The list of poll items retreived the following way:
+The list of poll items is retreived the following way:
 
 1. the `poll_list.items` list is initialized as an empty list.
 2. IF `poll_list.py` is found THEN the `poll_items` are taken from there (if exitsts).
