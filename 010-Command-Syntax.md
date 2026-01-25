@@ -77,8 +77,9 @@ In case poll_cycle is 0, the item gets polled only once on the first cycle and i
 You may define constants to group items to certain poll intervalls. Add as many definitions to your listmodule as you like:
  
 ```
+# add those constants definitions by yourself
 ONCEONLY = 0
-# ALWAYS = 1  <- same as ommiting poll_cycle 
+#ALWAYS = 1  <- same as ommiting poll_cycle 
 FREQUENTLY = 2
 SOMETIMES = 30
 RAREYL = 3600
