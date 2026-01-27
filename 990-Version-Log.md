@@ -1,3 +1,11 @@
+## Version 1.11.0.0
+
+- `poll_groups` implemented for grouping poll items poll cycle. see `poll_list.py.example` for use.
+- use action command `setpollcycle;<GROUP>;<value>` to alter group poll cycle
+- use action command `setpollinterval;<value>` to alter `poll_interval`
+- use poll_cycle -1 to disable polling of item/s
+
+
 ## Version 1.10.5.0
 - 'global re-start loop' implemented. restarts the Splitter if anything goes wrong / reaches thresholds.
 
