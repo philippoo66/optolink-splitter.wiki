@@ -1,7 +1,7 @@
 ## Version 1.10.5.0
 - 'global re-start loop' implemented. restarts the Splitter if anything goes wrong / reaches thresholds.
 
-further docu later. several settings. still UNDER DEVELOPMENT! 
+further docu later. several settings. alpha test version - UNDER DEVELOPMENT! 
 
 27.01.2026
 
