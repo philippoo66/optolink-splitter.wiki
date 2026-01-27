@@ -335,4 +335,7 @@ Special commands to be sent to `/cmnd` topic with MQTT or with TCP in order to a
 - `flushcsv` flushes the csv if _write_viessdata_csv_
 - `reloadpoll` reloads the poll list. nice to apply changes on the fly. (if _write_viessdata_csv_ remember to probably rename your current csv before)
 - `reloadini`, `reini` reloads the ini settings. some changes may not take effect on the fly (like e.g. serial ports)
-
+- `setpollcycle`, `setcycle` to alter value of a poll_group. <br> 
+  use: `setpollcycle;<groupkey>;<value>`
+- `setpollinterval`, `setinterval` to alter the `poll_interval`<br>
+  use: `setpollinterval;<value>`
