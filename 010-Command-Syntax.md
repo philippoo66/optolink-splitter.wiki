@@ -72,28 +72,34 @@ type: int
 
 since version 1.2.0.0 there is an optional entry to allow the item getting polled only every x-th poll cycle.
 
-In case poll_cycle is 0, the item gets polled only once on the first cycle and on [command `forcepoll`](https://github.com/philippoo66/optolink-splitter/wiki/010-Command-Syntax#action-commands).
+In case poll_cycle is 0, the item gets polled only once on the first cycle and on [command `forcepoll`](https://github.com/philippoo66/optolink-splitter/wiki/010-Command-Syntax#action-commands). poll_cycle < 0 disables the item.
 
-You may define constants to group items to certain poll intervalls. Add as many definitions to your listmodule (poll_list.py, ha_shared_config.py or settings_ini.py - [whichever you're using](https://github.com/philippoo66/optolink-splitter/wiki/300-Source-of-Poll-List-and-Poll-Interval)) as you like:
+You may use groups to group items to certain poll intervalls. Add as many definitions as you like.
+
+You may use [action commands](https://github.com/philippoo66/optolink-splitter/wiki/010-Command-Syntax#action-commands) `setpollcycle` and `setpollinterval` during runtime to alter the values.
  
 ```
-# add those constants definitions by yourself
-ONCEONLY = 0
-#ALWAYS = 1  <- same as ommiting poll_cycle 
-FREQUENTLY = 2
-SOMETIMES = 30
-RAREYL = 3600
+# === define your groups here. you may extend the dict!
+poll_groups = {
+    "ONCEONLY"  :  0,           # polled only once on start-up and on reception og forcepoll command
+    "ALWAYS"    :  1,           # on each polling, same as ommitted
+    "OFTEN"     :  5,
+    "SOMETIMES" :  60,
+    "RARELY"    :  1000,
+    "DEBUG"     :  -1,          # < 0 for never
+}
 
 poll_interval = 30
 
 poll_items = [
-    (ONCEONLY, "device_ident", 0xf8, 8),
-    (ONCEONLY, "WPR3_Raumsolltemp_HK1", 2, 0.1),   # this is a /set item !-)
-    (RAREYL,"scop_hk2", 0x1681, 1, 0.1, False),
-    (RAREYL,"scop_ww", 0x1682, 1, 0.1, False),
-    (SOMETIMES, "outside_temperature", 0x0101, 2, 0.1, True),
-    (SOMETIMES, "sk_pumpe_rpm", 0xB421, 2, 1, False),
-    ("compressor_power", 0xB423, 2, 1, False),     # this gets polled each cycle
+    ("ONCEONLY", "device_ident", 0xf8, 8),
+    ("ONCEONLY", "WPR3_Raumsolltemp_HK1", 2, 0.1),           # this is a /set item !-)
+    ("RAREYL","scop_hk2", 0x1681, 1, 0.1, False),
+    ("RAREYL","scop_ww", 0x1682, 1, 0.1, False),
+    ("SOMETIMES, "outside_temperature", 0x0101, 2, 0.1, True),
+    ("SOMETIMES, "sk_pumpe_rpm", 0xB421, 2, 1, False),
+    (30,"expansionsventil_position", 0xB424, 2, 1, False),   # this is not in a group
+    ("compressor_power", 0xB423, 2, 1, False),               # this gets polled each cycle
     ...
 ]
 ```
