@@ -5,6 +5,7 @@
 - use action command `setpollinterval;<value>` to alter `poll_interval`
 - use poll_cycle -1 to disable polling of item/s
 
+28.01.2026
 
 ## Version 1.10.5.0
 - 'global re-start loop' implemented. restarts the Splitter if anything goes wrong / reaches thresholds.
