@@ -1,3 +1,10 @@
+## Version 1.10.5.0
+- 'global re-start loop' implemented. restarts the Splitter if anything goes wrong / reaches thresholds.
+
+further docu later. several settings. still UNDER DEVELOPMENT! 
+
+27.01.2026
+
 ## Version 1.10.1.0
 
 - optional logging of Optolink data trafic implemented. Set `log_optolink = True` in settings_ini -> `optolink.log` gets written.<br>
