@@ -94,8 +94,8 @@ poll_interval = 30
 poll_items = [
     ("ONCEONLY", "device_ident", 0xf8, 8),
     ("ONCEONLY", "WPR3_Raumsolltemp_HK1", 2, 0.1),           # this is a /set item !-)
-    ("RAREYL","scop_hk2", 0x1681, 1, 0.1, False),
-    ("RAREYL","scop_ww", 0x1682, 1, 0.1, False),
+    ("RARELY","scop_hk2", 0x1681, 1, 0.1, False),
+    ("RARELY","scop_ww", 0x1682, 1, 0.1, False),
     ("SOMETIMES, "outside_temperature", 0x0101, 2, 0.1, True),
     ("SOMETIMES, "sk_pumpe_rpm", 0xB421, 2, 1, False),
     (30,"expansionsventil_position", 0xB424, 2, 1, False),   # this is not in a group
