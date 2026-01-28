@@ -248,7 +248,7 @@ writing a read only value may be ignored, might not return an error.
 
 ### address
 
-the datapoint address of the request. the format accords to settings_ini/resp_addr_format.
+the datapoint address of the request. the format accords to `settings.resp_addr_format`.
 
 ### value
 
