@@ -9,6 +9,7 @@
 entries added:
 ```
     log_level = 20                     # DEBUG=10, INFO=20, WARNING=30, ERROR=40, CRITICAL=50,
+    readback_delay_set = 1             # seconds delay between wirte via /set and reading back 
 ```
 
 28.01.2026
