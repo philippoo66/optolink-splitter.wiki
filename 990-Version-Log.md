@@ -5,21 +5,27 @@
 - use action command `setpollinterval;<value>` to alter `poll_interval`
 - use poll_cycle -1 to disable polling of item/s
 
+**Changes in settings_ini**:<br>
+entries added:
+```
+    log_level = 20                     # DEBUG=10, INFO=20, WARNING=30, ERROR=40, CRITICAL=50,
+```
+
 28.01.2026
 
 ## Version 1.10.5.0
 - 'global re-start loop' implemented. restarts the Splitter if anything goes wrong / reaches thresholds.
 
-further docu later. several settings. alpha test version - UNDER DEVELOPMENT! 
+further docu later. alpha test version - UNDER DEVELOPMENT! 
 
 **Changes in settings_ini**:<br>
 entries added:
 ```
-        self.max_restarts = 5                   # re-start limit. counter gets reset after 100 succesful poll cycles 
-        self.restart_delay = 10                 # seconds delay before re-starting 
-        self.max_vicon_tries = 3                # limit for vicon tries. if exceeded, continuing without vitoconnect. should be less than max_restarts
-        self.max_comm_errors = 10               # optolink comm error threshold to init restart
-        self.retry_counters_reset = 30          # minutes of sucessful operation to reset the retry counters 
+    max_restarts = 5                   # re-start limit. counter gets reset after 100 succesful poll cycles 
+    restart_delay = 10                 # seconds delay before re-starting 
+    max_vicon_tries = 3                # limit for vicon tries. if exceeded, continuing without vitoconnect. should be less than max_restarts
+    max_comm_errors = 10               # optolink comm error threshold to init restart
+    retry_counters_reset = 30          # minutes of sucessful operation to reset the retry counters 
 ```
 
 27.01.2026
