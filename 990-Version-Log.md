@@ -1,7 +1,7 @@
 ## Version 1.11.0.0
 
 - `poll_groups` implemented for grouping poll items poll cycle. see `poll_list.py.example` or [Wiki](https://github.com/philippoo66/optolink-splitter/wiki/010-Command-Syntax#poll_cycle) for how to use.
-- use action command `setpollcycle;<GROUP>;<value>` to alter group poll cycle
+- use action command `setpollcycle;<group_key>;<value>` to alter group poll cycle
 - use action command `setpollinterval;<value>` to alter `poll_interval`
 - use poll_cycle -1 to disable polling of item/s
 
