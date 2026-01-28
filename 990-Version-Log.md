@@ -21,7 +21,7 @@ further docu later. alpha test version - UNDER DEVELOPMENT!
 **Changes in settings_ini**:<br>
 entries added:
 ```
-    max_restarts = 5                   # re-start limit. counter gets reset after 100 succesful poll cycles 
+    max_restarts = 5                   # re-start limit. counter gets reset after sucessful {retry_counters_reset} minutes successful operation
     restart_delay = 10                 # seconds delay before re-starting 
     max_vicon_tries = 3                # limit for vicon tries. if exceeded, continuing without vitoconnect. should be less than max_restarts
     max_comm_errors = 10               # optolink comm error threshold to init restart
