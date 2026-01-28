@@ -98,7 +98,7 @@ poll_items = [
     ("RARELY","scop_ww", 0x1682, 1, 0.1, False),
     ("SOMETIMES, "outside_temperature", 0x0101, 2, 0.1, True),
     ("SOMETIMES, "sk_pumpe_rpm", 0xB421, 2, 1, False),
-    (30,"expansionsventil_position", 0xB424, 2, 1, False),   # this is not in a group
+    (30,"expansionsventil_position", 0xB424, 2, 1, False),   # this is not in a (pre-defined) group
     ("compressor_power", 0xB423, 2, 1, False),               # this gets polled each cycle
     ...
 ]
