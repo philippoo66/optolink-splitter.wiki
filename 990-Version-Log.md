@@ -1,6 +1,6 @@
 ## Version 1.11.0.0
 
-- `poll_groups` implemented for grouping poll items poll cycle. see `poll_list.py.example` for use.
+- `poll_groups` implemented for grouping poll items poll cycle. see `poll_list.py.example` or [Wiki](https://github.com/philippoo66/optolink-splitter/wiki/010-Command-Syntax#poll_cycle) for how to use.
 - use action command `setpollcycle;<GROUP>;<value>` to alter group poll cycle
 - use action command `setpollinterval;<value>` to alter `poll_interval`
 - use poll_cycle -1 to disable polling of item/s
@@ -11,6 +11,16 @@
 - 'global re-start loop' implemented. restarts the Splitter if anything goes wrong / reaches thresholds.
 
 further docu later. several settings. alpha test version - UNDER DEVELOPMENT! 
+
+**Changes in settings_ini**:<br>
+entries added:
+```
+        self.max_restarts = 5                   # re-start limit. counter gets reset after 100 succesful poll cycles 
+        self.restart_delay = 10                 # seconds delay before re-starting 
+        self.max_vicon_tries = 3                # limit for vicon tries. if exceeded, continuing without vitoconnect. should be less than max_restarts
+        self.max_comm_errors = 10               # optolink comm error threshold to init restart
+        self.retry_counters_reset = 30          # minutes of sucessful operation to reset the retry counters 
+```
 
 27.01.2026
 
