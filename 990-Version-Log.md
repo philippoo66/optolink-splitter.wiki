@@ -1,6 +1,6 @@
 ## Version 1.11.1.0
 
-- using serial.serial_for_url instead of serial.Serial. Allows Optolink data transmitted via TCP raw. 
+- using `serial.serial_for_url` instead of `serial.Serial`. Allows Optolink data transmitted via TCP raw. 
 
 02.02.2026
 
