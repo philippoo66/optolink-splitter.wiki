@@ -1,6 +1,7 @@
 ## Version 1.11.1.0
 
-- using `serial.serial_for_url` instead of `serial.Serial`. Allows Optolink data transmitted via TCP raw. 
+- using `serial.serial_for_url` instead of `serial.Serial`. Allows Optolink data transmitted via TCP raw (optional).<br>
+Use `port_optolink = 'socket://<IP>:<Port>'` in case (e.g. `port_optolink = 'socket://192.168.199.18:6638'`
 
 02.02.2026
 
