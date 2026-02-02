@@ -1,3 +1,10 @@
+## Version 1.11.1.0
+
+- using serial.serial_for_url instead of serial.Serial. Allows Optolink data transmitted via TCP raw. 
+
+02.02.2026
+
+
 ## Version 1.11.0.0
 
 - `poll_groups` implemented for grouping poll items poll cycle. see `poll_list.py.example` or [Wiki](https://github.com/philippoo66/optolink-splitter/wiki/010-Command-Syntax#poll_cycle) for how to use.
