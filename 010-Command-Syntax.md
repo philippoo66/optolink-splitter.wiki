@@ -68,9 +68,11 @@ defines if numerical data will get converted signed (FF=-1) or unsigned (FF=255)
 
 ### poll_cycle
 
-type: int
+type: int | str
 
-since version 1.2.0.0 there is an optional entry to allow the item getting polled only every x-th poll cycle.
+Since version 1.2.0 there is an optional entry to allow the item getting polled only every x-th poll cycle.<br>
+
+With version 1.11.0 the `poll_groups` dict got introduced, allowing to change the poll_cycle at run-time using the `setpollcycle` action command. In this case use the key:str of an according poll_group to set the poll_cycle for the poll item/s.   
 
 In case poll_cycle is 0, the item gets polled only once on the first cycle and on [command `forcepoll`](https://github.com/philippoo66/optolink-splitter/wiki/010-Command-Syntax#action-commands). poll_cycle < 0 disables the item.
 
@@ -93,12 +95,12 @@ poll_interval = 30
 
 poll_items = [
     ("ONCEONLY", "device_ident", 0xf8, 8),
-    ("ONCEONLY", "WPR3_Raumsolltemp_HK1", 2, 0.1),           # this is a /set item !-)
-    ("RARELY","scop_hk2", 0x1681, 1, 0.1, False),
-    ("RARELY","scop_ww", 0x1682, 1, 0.1, False),
+    ("ONCEONLY", "WPR3_Raumsolltemp_HK1", 0x01DB, 2, 0.1),   # this is a /set item !-)
+    ("RARELY", "scop_hk2", 0x1681, 1, 0.1, False),
+    ("RARELY", "scop_ww", 0x1682, 1, 0.1, False),
     ("SOMETIMES, "outside_temperature", 0x0101, 2, 0.1, True),
     ("SOMETIMES, "sk_pumpe_rpm", 0xB421, 2, 1, False),
-    (30,"expansionsventil_position", 0xB424, 2, 1, False),   # this is not in a (pre-defined) group
+    (30, "expansionsventil_position", 0xB424, 2, 1, False),  # this is not in a (pre-defined) group
     ("compressor_power", 0xB423, 2, 1, False),               # this gets polled each cycle
     ...
 ]
