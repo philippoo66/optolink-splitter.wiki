@@ -44,6 +44,8 @@ type: This parameter can be a number (int, float) or a string.
   - `'vdatetime'`: 'stupid' Viessmann date/time (w. Vitodens)
   - `'vcaldatetime'`: 'stupid' Viessmann date/time (w. Vitocal)
   - `'unixtime'`: bytes interpreted as Unix timestamp
+  - `'schedvdens'` for 2-byte schedules (start, stop) 
+  - `'schedvcal'` for 3-byte schedules (start, stop, mode)
   - `'utf8'`: bytes interpreted as utf8 string 
   - `'utf16'`: bytes interpreted as utf16 string 
   - `'bool'` retunrs _True_ if val != 0 else _False_
