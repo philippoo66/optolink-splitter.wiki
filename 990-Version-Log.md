@@ -1,3 +1,9 @@
+## Version 1.11.2.0
+
+- new format specifiers implemented: schedvdens for 2-byte schedules (start, stop) and schedvcal for 3-byte schedules (start, stop, mode).
+
+04.02.2026  
+
 ## Version 1.11.1.0
 
 - using `serial.serial_for_url` instead of `serial.Serial`. Allows Optolink data transmitted via TCP raw (optional).<br>
