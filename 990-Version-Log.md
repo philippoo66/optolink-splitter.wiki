@@ -2,6 +2,9 @@
 
 - new format specifiers implemented: `schedvdens` for 2-byte schedules (start, stop) and `schedvcal` for 3-byte schedules (start, stop, mode). Works for 1 to n bytes.
 
+<img width="350" height="38" alt="grafik" src="https://github.com/user-attachments/assets/02d4319d-b679-499d-ac84-92638bdb505e" />
+
+
 04.02.2026  
 
 ## Version 1.11.1.0
