@@ -1,6 +1,6 @@
 ## Version 1.11.2.0
 
-- new format specifiers implemented: schedvdens for 2-byte schedules (start, stop) and schedvcal for 3-byte schedules (start, stop, mode).
+- new format specifiers implemented: `schedvdens` for 2-byte schedules (start, stop) and `schedvcal` for 3-byte schedules (start, stop, mode).
 
 04.02.2026  
 
