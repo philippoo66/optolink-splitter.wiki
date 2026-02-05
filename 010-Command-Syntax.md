@@ -74,7 +74,7 @@ type: int | str
 
 Since version 1.2.0 there is an optional entry to allow the item getting polled only every x-th poll cycle.<br>
 
-With version 1.11.0 the `poll_groups` dict got introduced, allowing to change the poll_cycle at run-time using the `setpollcycle` action command. In this case use the key:str of an according poll_group to set the poll_cycle for the poll item/s.   
+With version 1.11.0 the `poll_groups` dict got introduced, allowing to change the poll_cycle at run-time using the `setpollcycle` action command. In this case use the key (str) of an according poll_group to set the poll_cycle for the poll item/s.   
 
 In case poll_cycle is 0, the item gets polled only once on the first cycle and on [command `forcepoll`](https://github.com/philippoo66/optolink-splitter/wiki/010-Command-Syntax#action-commands). poll_cycle < 0 disables the item.
 
@@ -339,11 +339,11 @@ This way with VS2/300 protocol the raw mode is slightly faster since it is not r
 
 Special commands to be sent to `/cmnd` topic with MQTT or with TCP in order to achive certain actions with the Optolink-Splitter, not / rather than with the connected device:
 
-- `forcepoll` triggers polling if not active
+- `forcepoll` triggers polling, resets the cycle counter to 0
 - `resetrecent` resets the _mqtt_no_redundant_ filter
 - `resettcp`, `exit` forces the TCP loop to exit (close everything) and restart
 - `flushcsv` flushes the csv if _write_viessdata_csv_
-- `reloadpoll` reloads the poll list. nice to apply changes on the fly. (if _write_viessdata_csv_ remember to probably rename your current csv before)
+- `reloadpoll` reloads the poll list. nice to apply changes on the fly. (if _write_viessdata_csv_ remember to probably rename your current csv before). resets the cycle counter to 0
 - `reloadini`, `reini` reloads the ini settings. some changes may not take effect on the fly (like e.g. serial ports)
 - `setpollcycle`, `setcycle` to alter value of a poll_group. <br> 
   use: `setpollcycle;<groupkey>;<value>`
