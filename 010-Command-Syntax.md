@@ -83,7 +83,7 @@ You may use groups to group items to certain poll intervalls. Add as many defini
 You may use [action commands](https://github.com/philippoo66/optolink-splitter/wiki/010-Command-Syntax#action-commands) `setpollcycle` and `setpollinterval` during runtime to alter the values.
  
 ```
-# === define your groups here. you may extend the dict!
+# === define your groups here. you may extend or alter the dict!
 poll_groups = {
     "ONCEONLY"  :  0,           # polled only once on start-up and on reception of forcepoll command
     "ALWAYS"    :  1,           # on each polling, same as ommitted
@@ -100,8 +100,8 @@ poll_items = [
     ("ONCEONLY", "WPR3_Raumsolltemp_HK1", 0x01DB, 2, 0.1),   # this is a /set item !-)
     ("RARELY", "scop_hk2", 0x1681, 1, 0.1, False),
     ("RARELY", "scop_ww", 0x1682, 1, 0.1, False),
-    ("SOMETIMES, "outside_temperature", 0x0101, 2, 0.1, True),
-    ("SOMETIMES, "sk_pumpe_rpm", 0xB421, 2, 1, False),
+    ("SOMETIMES", "outside_temperature", 0x0101, 2, 0.1, True),
+    ("SOMETIMES", "sk_pumpe_rpm", 0xB421, 2, 1, False),
     (30, "expansionsventil_position", 0xB424, 2, 1, False),  # this is not in a (pre-defined) group
     ("compressor_power", 0xB423, 2, 1, False),               # this gets polled each cycle
     ...
