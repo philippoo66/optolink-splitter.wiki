@@ -1,8 +1,25 @@
-As a foreword, there is nothing to add to the introduction of EarlSneedSinclairs [Home Assistant Integration](https://github.com/philippoo66/optolink-splitter/wiki/210-Home-Assistant-Integration-of-Optolink%E2%80%90Splitter). However, a different approach is used here, with a shared configuration for both the OptoLink-Splitter itself and HA discovery.
+## Preface
 
-This integration is activated as soon as a file ha_shared_config.py is present when the Optolink-Splitter starts. For this, the template ha_shared_config.py.example can simply be copied and adjusted as desired. The example comes from a geothermal heat pump.
+this enhanced version of the integration discribed here will soon be available! 
 
-# Structure of the ha_shared_config.py "_shared_config_"
+After the first version was available, there were some indications of what could possibly be improved and what was rather unnecessary. After a very fruitful exchange with EarlSneedSinclair and a few iterations, the integration was improved. Essentially, ha_shared_config works as before, but the integration now consists of three parts:
+
+1. **homeassistant_poll_list.py** (combined definition of homeassistant entities together with all Optolink-Splitter poll_items
+2. **homeassistant_adapter.py** (for integration into the optolink splitter)
+3. **homeassistant_publish.py** (for generating the Home Assistant discovery messages)
+
+This integration is activated as soon as a file homeassistant_poll_list.py is present when the Optolink-Splitter starts. For this, the template homeassistant_poll_list.py.example can simply be copied and adjusted as desired. The example comes from a geothermal heat pump.
+
+## Intention 
+
+As Optolink-Splitter makes use of MQTT it is relatively easy to integrate it with Home Assistant or any other Smart Home system for that matter. Determining which datapoints are most relevant, and accessible, for your use is the most difficult part.
+
+Integrating with Home Assistant can be done by defining the sensors and controls in the configuration file under the mqtt: heading and the binary_sensor:, sensor:, switch: and climate: sub-headings. This is the most basic way, but not very user friendly, as YAML formatting is quit strict and access to the configuration folder .homeassistant is not always guaranteed.
+
+A more user-friendly way is by MQTT Discovery: describing the entities in the json payload of a homeassistant/domain/id/config message. Main disadvantage of this way is that you get no feedback whatsoever. A faulty json payload will just be ignored. Also manually describing each entity in the payload section of an mqtt client is a sure way of making typos.
+A
+
+# Structure of the homeassistant_poll_list.py "_poll_list_"
 ## poll arrays
 The "poll" arrays contained within the shared_config consist of the well known poll_items. For the shared configuration, the poll_cycle must always be specified:
 
@@ -24,18 +41,31 @@ The HA MQTT device is identified by name, model, and manufacturer
 <img width="959" height="65" alt="mqtt" src="https://github.com/user-attachments/assets/f16fffe1-047d-4029-95f2-6592cb2686d2" />
 <img width="159" height="115" alt="mqtt-info" src="https://github.com/user-attachments/assets/f99f5c9a-fa0c-44d9-bef3-efd5ab3ed57e" />
 
-## node_id
-The node_id is part of the HA discovery topic "homeassistant/(sensor|number|...)/{**node_id**}/[unique_id]/config"
+## discovery_prefix and node_id
+The discovery_prefix and node_id are parts of the HA discovery topic "{**discovery_prefix**}/(sensor|number|...)/{**node_id**}/[unique_id]/config"
 
-`"node_id": "vitocal"`
+discovery_prefix is optional and defaults to "homeassistant" 
+
+```
+"discovery_prefix": "homeassistant"
+"node_id": "vitocal"
+```
+## poll_intervall and mqtt_delay
+The poll_interval and mqtt_delay are optional. The poll_interval will override Optolink-Splitters poll_intervall setting, while mqtt_delay is only used in homeassistant_publish.py to slow down the discovery message generation. It default to 0.s seconds
+
+```
+"poll_interval" :4, # Optolink Splitter poll interval
+"mqtt_delay" : 0.2, # Short delay to allow Home Assistant to process each discovery message
+```
 
 ## beautifier
-The beautifier element is optional. it consists of two equally long arrays to replace substrings of the poll_item `<name>` to generate the HA entity **name**.
+The beautifier element is optional. it consists of two equally long arrays to replace substrings of the poll_item `<name>` to generate the HA entity **name**. The 'fixed' list can be used to fix the case of abreviations.
 
 ``` 
 "beautifier" : {
         "search"  : ["primaer","sekundaer","rueck","energy"],
         "replace" : ["primär", "sekundär", "rück", "energie"],
+        "fixed"   : ["COP", "JAZ"]
     }
 ```
 ## domains
@@ -58,13 +88,9 @@ Any MQTT topics (currently only energy) that are not generated via the poll_item
 
 <img width="1124" height="186" alt="nopoll" src="https://github.com/user-attachments/assets/57442943-20c3-4e21-8c3a-1a318d139634" />
 
-## commmands
-To send any commands from HA to the Optolink-Splitter, commands can optionally also be defined.
-
-<img width="360" height="105" alt="command" src="https://github.com/user-attachments/assets/2a476a20-f808-4f9f-b850-b88a80188af5" />
 
 # Home Assistant Discovery
-To make all entities known in HA, the script _ha_publish.py_ must be run.
+To make all entities known in HA, the script _homeassistant_publish.py_ must be run.
 
 <img width="989" height="367" alt="ha_publish" src="https://github.com/user-attachments/assets/3abef502-b685-4f3b-9fe0-edfedea4f083" /><br>
 
