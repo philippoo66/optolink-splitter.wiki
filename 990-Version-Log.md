@@ -1,4 +1,5 @@
 ## Version 1.11.3.3
+minors...
 - stats can get requested (as response) by sending `getstats` as command 
 - port infos in log
 
@@ -10,7 +11,8 @@
 21.02.2026
 
 ## Version 1.11.3.0  
-- enhanced Home Assistant Entities support
+- enhanced Home Assistant Entities support 
+- no ('relevant') change in core code
 
 ## Version 1.11.2.1
 
