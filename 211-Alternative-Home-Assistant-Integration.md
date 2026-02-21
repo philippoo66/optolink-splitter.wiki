@@ -1,14 +1,14 @@
 ## Preface
 
-this enhanced version of the integration discribed here will soon be available! 
+This enhanced version of the integration described here will be available soon!
 
-After the first version was available, there were some indications of what could possibly be improved and what was rather unnecessary. After a very fruitful exchange with EarlSneedSinclair and a few iterations, the integration was improved. Essentially, ha_shared_config works as before, but the integration now consists of three parts:
+After the release of the first version, several opportunities for improvement became apparent, along with some features that turned out to be unnecessary. Following a very productive exchange with **EarlSneedSinclair** and a few development iterations, the integration has been significantly refined. In essence, `ha_shared_config` still functions as before, but the integration now consists of three components:
 
-1. **homeassistant_poll_list.py** (combined definition of homeassistant entities together with all Optolink-Splitter poll_items
-2. **homeassistant_adapter.py** (for integration into the optolink splitter)
-3. **homeassistant_publish.py** (for generating the Home Assistant discovery messages)
+1. **homeassistant_poll_list.py** – a combined definition of Home Assistant entities and all Optolink-Splitter `poll_items`
+2. **homeassistant_adapter.py** – handles integration with the Optolink-Splitter
+3. **homeassistant_publish.py** – generates the Home Assistant discovery messages
 
-This integration is activated as soon as a file homeassistant_poll_list.py is present when the Optolink-Splitter starts. For this, the template homeassistant_poll_list.py.example can simply be copied and adjusted as desired. The example comes from a geothermal heat pump.
+The integration is automatically activated when a file named `homeassistant_poll_list.py` is present at Optolink-Splitter startup. You can simply copy the provided template `homeassistant_poll_list.py.example` and adjust it as needed. The example configuration is based on a geothermal heat pump.
 
 ## Intention 
 
@@ -17,7 +17,6 @@ As Optolink-Splitter makes use of MQTT it is relatively easy to integrate it wit
 Integrating with Home Assistant can be done by defining the sensors and controls in the configuration file under the mqtt: heading and the binary_sensor:, sensor:, switch: and climate: sub-headings. This is the most basic way, but not very user friendly, as YAML formatting is quit strict and access to the configuration folder .homeassistant is not always guaranteed.
 
 A more user-friendly way is by MQTT Discovery: describing the entities in the json payload of a homeassistant/domain/id/config message. Main disadvantage of this way is that you get no feedback whatsoever. A faulty json payload will just be ignored. Also manually describing each entity in the payload section of an mqtt client is a sure way of making typos.
-A
 
 # Structure of the homeassistant_poll_list.py "_poll_list_"
 ## poll arrays
