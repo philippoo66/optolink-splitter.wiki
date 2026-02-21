@@ -32,14 +32,16 @@ The HA MQTT device is identified by name, model, and manufacturer
 
 ```
 "device": {
-        "identifiers": ["Vitotronic_WO1C"],
-        "name": "Vitocal",
-        "model": "Vitocal 200-G",
-        "manufacturer": "Viessmann"
-    }
+    "identifiers": ["Vitotronic_WO1C"],
+    "name": "Vitocal",
+    "model": "Vitocal 200-G, BWC 201.B08",
+    "manufacturer": "Viessmann",
+    "serial_number": "7970995401085123",    # from label / or "device_id", 0x00F8
+    "hw_version": "204b014700000510"        # device_id: polled once
+},
 ```
-<img width="959" height="65" alt="mqtt" src="https://github.com/user-attachments/assets/f16fffe1-047d-4029-95f2-6592cb2686d2" />
-<img width="159" height="115" alt="mqtt-info" src="https://github.com/user-attachments/assets/f99f5c9a-fa0c-44d9-bef3-efd5ab3ed57e" />
+<img width="969" height="64" alt="grafik" src="https://github.com/user-attachments/assets/b6b41aa6-1c0c-4485-bdc0-b63748fdb84b" />
+<img width="257" height="219" alt="grafik" src="https://github.com/user-attachments/assets/6e80dd08-fa6d-4ac8-beef-4754bcdea59d" />
 
 ## discovery_prefix and node_id
 The discovery_prefix and node_id are parts of the HA discovery topic "{**discovery_prefix**}/(sensor|number|...)/{**node_id**}/[unique_id]/config"
@@ -79,9 +81,24 @@ This allows many temperature sensors to be grouped together as one domain:
 
 All attributes marked in blue are passed on to HA unchanged. See [sensor](https://developers.home-assistant.io/docs/core/entity/sensor), for example.
 
-In order to be able to group multiple poll_items for read/write entities as well, placeholders for **address** and **bytelength** can be used in all HA attributes. The placeholders will be replaced by `<address>` and `<length>` of the poll_item:
+<img width="1260" height="865" alt="grafik" src="https://github.com/user-attachments/assets/ee92ff58-d6de-4fe9-ba72-ed79b696ffe6" />
 
-<img width="1143" height="271" alt="number" src="https://github.com/user-attachments/assets/6b9dcf3f-6247-48f0-a572-af506e36aab3" />
+The optional `"units"` element allows to define different detail attributes. All parent attributes are inherited by the units. If attributes are identical, the parent attribute is overwritten. Whether to use units or define attributes exclusively at the domain level is purely a matter of preference.
+
+## datapoint references
+
+In order to be able to group multiple poll_items for read/write entities as well, placeholders for **DpAddr** and **Length** can be used in all HA attributes. The placeholders will be replaced by `<DpAddr>` and `<Length>` of the poll_item:
+
+<img width="634" height="124" alt="grafik" src="https://github.com/user-attachments/assets/d4dd904d-58c9-4eeb-8013-f21436c22396" />
+
+For more complex components like `climate` or `water_heater`, referencing a single data point is insufficient. In this case, the name of the poll item can be used:
+
+<img width="1202" height="448" alt="grafik" src="https://github.com/user-attachments/assets/8afcb2f0-0ff5-4331-b6da-0fb8c884a65d" />
+
+The same features are used to define HA button controls:
+
+<img width="411" height="107" alt="grafik" src="https://github.com/user-attachments/assets/96323167-0528-40ee-856f-eabb4542456a" />
+
 
 ## nopoll domains
 Any MQTT topics (currently only energy) that are not generated via the poll_items can be defined through a nopoll array. They will then only be transmitted to HA. Currently, the nopoll entry must also have the attributes `(<poll_cycle>, <name>, <address>,)`
@@ -92,10 +109,11 @@ Any MQTT topics (currently only energy) that are not generated via the poll_item
 # Home Assistant Discovery
 To make all entities known in HA, the script _homeassistant_publish.py_ must be run.
 
-<img width="989" height="367" alt="ha_publish" src="https://github.com/user-attachments/assets/3abef502-b685-4f3b-9fe0-edfedea4f083" /><br>
+<img width="769" height="421" alt="grafik" src="https://github.com/user-attachments/assets/68ff760b-3830-4666-98da-01dabeb3a288" />
 
-If you want to eliminate failed attempts in HA, you can (based on my experience so far) completely delete the MQTT device in Home Assistant at any time and call _ha_publish.py_ again. The generated unique_id remains the same.
+If you want to eliminate failed attempts in HA, you can (based on my experience so far) completely delete the MQTT device in Home Assistant at any time and call _homeassistant_publish.py_ again. The generated unique_id remains the same.
 
-If new entities are added (or not), _ha_publish.py_ can be called again at any time.
+If new entities are added (or not), _homeassistant_publish.py_ can be called again at any time.
 
-<img width="967" height="770" alt="ha-discovery" src="https://github.com/user-attachments/assets/d694d490-651b-41ef-913a-d7f5672301e3" />
+<img width="793" height="744" alt="grafik" src="https://github.com/user-attachments/assets/7c95d454-1032-4e3f-baa8-51364157ae39" />
+
