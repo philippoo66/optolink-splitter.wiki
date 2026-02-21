@@ -1,3 +1,16 @@
+## Version 1.11.3.3
+- stats can get requested (as response) by sending `getstats` as command 
+
+21.02.2026
+
+## Version 1.11.3.2
+- TCP verbose logging implemented. set `tcp_verbose = True` in settings_ini to enable
+
+21.02.2026
+
+## Version 1.11.3.0  
+- enhanced Home Assistant Entities support
+
 ## Version 1.11.2.1
 
 - new format specifiers implemented: `schedvdens` for 2-byte schedules (start, stop) and `schedvcal` for 3-byte schedules (start, stop, mode). Works for 1 to n bytes.
