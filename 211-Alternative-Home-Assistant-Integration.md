@@ -35,8 +35,8 @@ The HA MQTT device is identified by name, model, and manufacturer
     "name": "Vitocal",
     "model": "Vitocal 200-G, BWC 201.B08",
     "manufacturer": "Viessmann",
-    "serial_number": "7970995401085123",    # from label / or "device_id", 0x00F8
-    "hw_version": "204b014700000510"        # device_id: polled once
+    "serial_number": "7970995401085123",    # from label  / Device-ID, 0x00F8
+    "hw_version": "204b014700000510"        # polled once / HWHerstellNrKessel, 0xF010
 },
 ```
 <img width="969" height="64" alt="grafik" src="https://github.com/user-attachments/assets/b6b41aa6-1c0c-4485-bdc0-b63748fdb84b" />
