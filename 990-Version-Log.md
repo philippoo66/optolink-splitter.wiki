@@ -1,5 +1,6 @@
 ## Version 1.11.3.3
 - stats can get requested (as response) by sending `getstats` as command 
+- port infos in log
 
 21.02.2026
 
