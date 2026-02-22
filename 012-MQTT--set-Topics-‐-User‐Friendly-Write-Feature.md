@@ -2,10 +2,22 @@
 
 Since version 1.10.0.0, you can write values to your Viessmann heating system using simple MQTT topics instead of the complex command syntax.
 
-For each datapoint that is published (e.g., `vito/c1_temp_room_setpoint`), you can now write to it by publishing to the `/set` topic: `vito/c1_temp_room_setpoint/set`.
+For each datapoint that is published (e.g., `vito/c1_temp_room_setpoint`), you can now write to it by publishing to the `/set` topic:<br>
+`vito/c1_temp_room_setpoint/set`.
+
+A set datapoint automatically gets read back after a short delay (setting `readback_delay_set = 1`, default 1 second).
+
+Settings datapoints usually don't need to get polled cyclicly, so you may define them as 'once-only' items in poll list:
+
+```bash
+    # define poll cycle as 0
+    (0, "hk1_normal_temperature", 0x2000, 2, 0.1),
+    # or using the cycle groups key
+    ("ONCEONLY", "hk1_normal_temperature", 0x2000, 2, 0.1),
+```
 
 **Key benefit:** You can use the same format for writing as you see when reading! For example:
-- If a value is published as `ON` or `OFF`, you can write `ON` or `OFF`
+- If a value is published as `ON` or `OFF`, you can write `ON` or `OFF` (ATTENTION! ON will get written as 1, sometimes a ON-value may be a different number!)
 - If a value is published as `18.5`, you can write `18.5`
 - No need for complex command strings or manual scaling calculations
 
@@ -66,13 +78,52 @@ The system automatically:
 - Converts to appropriate byte format
 - Handles signed/unsigned values correctly
 
-### 3. Raw Integer Values
+### 3. Schedulings of Heat Pumps and Gas Heaters (since Version 1.11.4)
+
+For datapoints with formats `schedvcal`, `schedvdens` (Heating, Domestic Hot Water, DHW Circulation):
+
+**Poll list example (heat pumps):**
+```python
+("ONCEONLY", "dhw_circulation_monday", 0x9318, 24, 'schedvcal'),
+```
+
+**Writing:**
+```bash
+# run circulation pump 
+# 8:00-9:00 continuously (function code 3), 
+# 12:00-13:00 5 minutes every half hour (function code 1)
+# 19:30-22:00 5 minutes every 15 minutes (function code 2)
+mosquitto_pub -h your-broker -t "vito/dhw_circulation_monday/set" -m "8:00-9:00 *3, 12:00-13:00 *1, 19:30-22:00 *2"
+
+# Disable circulation (send empty string)
+mosquitto_pub -h your-broker -t "vito/dhw_circulation_monday/set" -m ""
+```
+
+**Poll list example (gas heaters):**
+```python
+("ONCEONLY", "heating_schedules_monday", 0x2000, 8, 'schedvdens'),
+```
+
+**Writing:**
+```bash
+# set heating periods 7:00-9:00 and 16:30-22:00
+mosquitto_pub -h your-broker -t "vito/heating_schedules_monday/set" -m "7:00-9:00, 16:30-22:00"
+
+# clear schedulings, disabe 'normal' heating (send empty string)
+mosquitto_pub -h your-broker -t "vito/heating_schedules_monday/set" -m ""
+```
+
+The system automatically:
+- converts the clear text string into appropriate byte format regarding the function code with heat pumps
+- You my use blanks for readibility, but is not necessary
+
+### 4. Raw Integer Values
 
 For datapoints without special formatting:
 
 **Poll list example:**
 ```python
-("hk1_mode", 0xB000, 1, 1, False),
+("hk1_mode", 0xB000, 1),
 ```
 
 **Writing:**
