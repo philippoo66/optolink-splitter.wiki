@@ -1,6 +1,6 @@
 # Overview
 
-Since version 1.10.0.0, you can write values to your Viessmann heating system using simple MQTT topics instead of the complex command syntax.
+Since version 1.10.0, you can write values to your Viessmann heating system using simple MQTT topics instead of the complex command syntax.
 
 For each datapoint that is published (e.g., `vito/c1_temp_room_setpoint`), you can now write to it by publishing to the `/set` topic:<br>
 `vito/c1_temp_room_setpoint/set`.
