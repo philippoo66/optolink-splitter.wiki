@@ -1,5 +1,3 @@
-# Action Commands
-
 Special commands to be sent to `/cmnd` topic with MQTT or with TCP in order to achive certain actions with the Optolink-Splitter, not / rather than with the connected device:
 
 - `forcepoll` triggers polling, resets the cycle counter to 0
