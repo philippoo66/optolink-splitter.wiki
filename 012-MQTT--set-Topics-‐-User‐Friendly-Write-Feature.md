@@ -6,17 +6,8 @@ For each datapoint that is published (e.g., `vito/c1_temp_room_setpoint`), you c
 
 A set datapoint automatically gets read back after a short delay (setting `readback_delay_set = 1`, default 1 second).
 
-Settings datapoints usually don't need to get polled cyclicly, so you may define them as 'once-only' items in poll list, but they _have_ to get defined because of address and length:
-
-```bash
-    # define poll cycle as 0
-    (0, "hk1_normal_temperature", 0x2000, 2, 0.1),
-    # or using the cycle groups key
-    ("ONCEONLY", "hk1_normal_temperature", 0x2000, 2, 0.1),
-```
-
 **Key benefit:** You can use the same format for writing as you see when reading! For example:
-- If a value is published as `ON` or `OFF`, you can write `ON` or `OFF` (ATTENTION! `ON` will always get written as 1, sometimes the ON-value may be a different number! Check in advance by reading as value!)
+- If a value is published as `ON` or `OFF`, you can write `ON` or `OFF`
 - If a value is published as `18.5`, you can write `18.5`
 - No need for complex command strings or manual scaling calculations
 
@@ -32,11 +23,24 @@ For example, if your `mqtt_topic` is configured as `vito`:
 - Read topic: `vito/hk1_normal_temperature` (publishes: `20.5`)
 - Write topic: `vito/hk1_normal_temperature/set` (accepts: `21.0`)
 
+## Datapoint Definition
+
+Settings datapoints usually don't need to get polled cyclicly, so you may define them as 'once-only' items in poll list, but they _have_ to get defined because of address, length and format:
+
+```bash
+    # define poll cycle as 0
+    (0, "hk1_normal_temperature", 0x2000, 2, 0.1),
+    # or using the cycle groups key
+    ("ONCEONLY", "hk1_normal_temperature", 0x2000, 2, 0.1),
+```
+
 ## Supported Value Formats
 
 The /set topic automatically detects the datapoint's format and converts your value appropriately:
 
 ### 1. Boolean Values (`'onoff'`, `'offon'`, `'bool'`, `'boolinv'`)
+
+ATTENTION! `ON`/`True` will always get written as 1, sometimes the ON-value may be a different number! Check in advance by reading as value (`read;<addr>;<len>;1`)!
 
 For datapoints configured with boolean-like formats:
 
@@ -125,7 +129,7 @@ For datapoints without special formatting:
 
 **Poll list example:**
 ```python
-("hk1_mode", 0xB000, 1),
+("hk1_mode", 0xB000, 1, 1),
 ```
 
 **Writing:**
@@ -196,6 +200,7 @@ The system performs the following steps when receiving a /set message:
 3. **Parse the value** based on the datapoint's scale/type:
    - Boolean types: Accept ON/OFF, true/false, 1/0
    - Numeric types: Apply reverse scaling
+   - Schedule types: converts the clear text string into appropriate byte format, regarding the function code with heat pumps
    - Integer types: Parse as-is
 4. **Convert to bytes** with appropriate length and signedness
 5. **Generate write command** in the format expected by the system
@@ -216,8 +221,9 @@ Check your logs to verify write operations are being processed correctly.
 1. **Datapoint must be in poll_list**: Only datapoints defined in your poll_list can be written via /set topics
 2. **Write permissions**: Some datapoints are read-only at the device level
 3. **Format matching**: The value format must match what the datapoint expects
-4. **No ByteBit Filter**: ByteBit filter datapoints are not supported for writing via /set topics
-5. **String types**: UTF-8/UTF-16 string types are not writable via /set topics
+4. **Boolean types**: `ON`/`True` will always get written as 1, sometimes the ON-value may be a different number!
+5. **No ByteBit Filter**: ByteBit filter datapoints are not supported for writing via /set topics
+6. **String types**: UTF-8/UTF-16 string types are not writable via /set topics
 
 # Troubleshooting
 
