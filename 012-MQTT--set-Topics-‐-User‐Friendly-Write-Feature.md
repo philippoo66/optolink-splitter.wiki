@@ -7,7 +7,7 @@ For each datapoint that is published (e.g., `vito/c1_temp_room_setpoint`), you c
 
 A set datapoint automatically gets read back after a short delay (setting `readback_delay_set = 1`, default 1 second).
 
-Settings datapoints usually don't need to get polled cyclicly, so you may define them as 'once-only' items in poll list:
+Settings datapoints usually don't need to get polled cyclicly, so you may define them as 'once-only' items in poll list, but they _have_ to get defined because of address and length:
 
 ```bash
     # define poll cycle as 0
@@ -17,7 +17,7 @@ Settings datapoints usually don't need to get polled cyclicly, so you may define
 ```
 
 **Key benefit:** You can use the same format for writing as you see when reading! For example:
-- If a value is published as `ON` or `OFF`, you can write `ON` or `OFF` (ATTENTION! ON will get written as 1, sometimes a ON-value may be a different number!)
+- If a value is published as `ON` or `OFF`, you can write `ON` or `OFF` (ATTENTION! `ON` will always get written as 1, sometimes the ON-value may be a different number! Check in advance by reading as value!)
 - If a value is published as `18.5`, you can write `18.5`
 - No need for complex command strings or manual scaling calculations
 
