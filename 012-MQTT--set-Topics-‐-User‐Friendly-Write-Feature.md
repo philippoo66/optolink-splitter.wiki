@@ -95,8 +95,11 @@ For datapoints with formats `schedvcal`, `schedvdens` (Heating, Domestic Hot Wat
 # 19:30-22:00 5 minutes every 15 minutes (function code 2)
 mosquitto_pub -h your-broker -t "vito/dhw_circulation_monday/set" -m "8:00-9:00 *3, 12:00-13:00 *1, 19:30-22:00 *2"
 
-# Disable circulation (send empty string)
+# disable circulation (send empty string)
 mosquitto_pub -h your-broker -t "vito/dhw_circulation_monday/set" -m ""
+
+# allways on
+mosquitto_pub -h your-broker -t "vito/dhw_circulation_monday/set" -m "0:00-24:00*3"
 ```
 
 **Poll list example (gas heaters):**
