@@ -2,8 +2,7 @@
 
 Since version 1.10.0, you can write values to your Viessmann heating system using simple MQTT topics instead of the complex command syntax.
 
-For each datapoint that is published (e.g., `vito/c1_temp_room_setpoint`), you can now write to it by publishing to the `/set` topic:<br>
-`vito/c1_temp_room_setpoint/set`.
+For each datapoint that is published (e.g., `vito/c1_temp_room_setpoint`), you can now write to it by publishing to the `/set` topic: `vito/c1_temp_room_setpoint/set`.
 
 A set datapoint automatically gets read back after a short delay (setting `readback_delay_set = 1`, default 1 second).
 
