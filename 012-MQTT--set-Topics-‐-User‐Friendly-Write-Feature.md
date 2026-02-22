@@ -1,6 +1,4 @@
-# MQTT /set Topics - User-Friendly Write Feature
-
-## Overview
+# Overview
 
 Since version 1.10.0.0, you can write values to your Viessmann heating system using simple MQTT topics instead of the complex command syntax.
 
@@ -11,9 +9,9 @@ For each datapoint that is published (e.g., `vito/c1_temp_room_setpoint`), you c
 - If a value is published as `18.5`, you can write `18.5`
 - No need for complex command strings or manual scaling calculations
 
-## How It Works
+# How It Works
 
-### Topic Format
+## Topic Format
 
 ```
 {mqtt_topic}/{datapoint_name}/set
@@ -23,11 +21,11 @@ For example, if your `mqtt_topic` is configured as `vito`:
 - Read topic: `vito/hk1_normal_temperature` (publishes: `20.5`)
 - Write topic: `vito/hk1_normal_temperature/set` (accepts: `21.0`)
 
-### Supported Value Formats
+## Supported Value Formats
 
 The /set topic automatically detects the datapoint's format and converts your value appropriately:
 
-#### 1. Boolean Values (`'onoff'`, `'offon'`, `'bool'`, `'boolinv'`)
+### 1. Boolean Values (`'onoff'`, `'offon'`, `'bool'`, `'boolinv'`)
 
 For datapoints configured with boolean-like formats:
 
@@ -45,7 +43,7 @@ mosquitto_pub -h your-broker -t "vito/hk1_pump/set" -m "OFF"
 # Also accepts: 1, 0, true, false, yes, no (case-insensitive)
 ```
 
-#### 2. Numeric Values with Scaling
+### 2. Numeric Values with Scaling
 
 For datapoints with numeric scaling (temperature, pressure, etc.):
 
@@ -68,7 +66,7 @@ The system automatically:
 - Converts to appropriate byte format
 - Handles signed/unsigned values correctly
 
-#### 3. Raw Integer Values
+### 3. Raw Integer Values
 
 For datapoints without special formatting:
 
@@ -86,9 +84,9 @@ mosquitto_pub -h your-broker -t "vito/hk1_mode/set" -m "2"
 mosquitto_pub -h your-broker -t "vito/hk1_mode/set" -m "0x02"
 ```
 
-## Examples
+# Examples
 
-### Example Setting Hot Water Temperature
+## Example Setting Hot Water Temperature
 
 **Poll list configuration:**
 ```python
@@ -111,7 +109,7 @@ mosquitto_pub -h your-broker -t "vito/cmnd" -m "write;0x6300;1;50"
 mosquitto_pub -h your-broker -t "vito/hotwater_temperature/set" -m "50"
 ```
 
-## Home Assistant Integration
+# Home Assistant Integration
 
 The /set topics work seamlessly with Home Assistant's MQTT integration:
 
@@ -134,9 +132,9 @@ mqtt:
       payload_off: "OFF"
 ```
 
-## Technical Details
+# Technical Details
 
-### How Values Are Converted
+## How Values Are Converted
 
 The system performs the following steps when receiving a /set message:
 
@@ -150,7 +148,7 @@ The system performs the following steps when receiving a /set message:
 5. **Generate write command** in the format expected by the system
 6. **Execute write** through the standard command queue
 
-### Logging
+## Logging
 
 The system logs /set topic operations:
 ```
@@ -160,7 +158,7 @@ INFO: Generated write command: write;0x2000;2;210
 
 Check your logs to verify write operations are being processed correctly.
 
-## Limitations
+# Limitations
 
 1. **Datapoint must be in poll_list**: Only datapoints defined in your poll_list can be written via /set topics
 2. **Write permissions**: Some datapoints are read-only at the device level
@@ -168,26 +166,26 @@ Check your logs to verify write operations are being processed correctly.
 4. **No ByteBit Filter**: ByteBit filter datapoints are not supported for writing via /set topics
 5. **String types**: UTF-8/UTF-16 string types are not writable via /set topics
 
-## Troubleshooting
+# Troubleshooting
 
-### Value Not Changing
+## Value Not Changing
 
 1. **Check logs** for error messages
 2. **Verify datapoint is writable** on your device
 3. **Confirm datapoint name** matches exactly what's in poll_list
 4. **Check value format** - ensure it matches the datapoint type
 
-### Topic Not Working
+## Topic Not Working
 
 1. **Verify MQTT connection** - check that optolinkvs2_switch.py is running
 2. **Check topic name** - must match `{mqtt_topic}/{dpname}/set`
 3. **Ensure poll_list is loaded** - datapoint must exist in poll_list
 
-### Permission Errors
+## Permission Errors
 
 Some datapoints may be read-only on your specific Viessmann device. This is a device limitation, not a software limitation.
 
-## Migration Guide
+# Migration Guide
 
 If you have existing automation using the old command syntax, you can migrate gradually:
 
@@ -213,7 +211,7 @@ action:
 
 The old method continues to work, so you can migrate at your own pace.
 
-## Additional Resources
+# Additional Resources
 
 - [Command Syntax Documentation](https://github.com/philippoo66/optolink-splitter/wiki/010-Command-Syntax)
 - [Poll List Configuration](https://github.com/philippoo66/optolink-splitter/wiki/350-Poll-Configuration-Samples)
