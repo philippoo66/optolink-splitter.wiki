@@ -51,12 +51,22 @@ discovery_prefix is optional and defaults to "homeassistant"
 "discovery_prefix": "homeassistant"
 "node_id": "vitocal"
 ```
-## poll_intervall and mqtt_delay
-The poll_interval and mqtt_delay are optional. The poll_interval will override Optolink-Splitters poll_intervall setting, while mqtt_delay is only used in homeassistant_publish.py to slow down the discovery message generation. It default to 0.s seconds
 
-```
-"poll_interval" :4, # Optolink Splitter poll interval
-"mqtt_delay" : 0.2, # Short delay to allow Home Assistant to process each discovery message
+## poll_interval, poll_groups and mqtt_delay
+All three settings are optional.
+`poll_interval` overrides Optolink-Splitter's global poll interval setting. `poll_groups` can be used to define named groups of poll cycles, which can also be changed on the fly. More details on both can be found in the [010 Command Syntax](https://github.com/philippoo66/optolink-splitter/wiki/010-Command-Syntax#poll_cycle) wiki page. `mqtt_delay` is only used by `homeassistant_publish.py` to throttle discovery message generation; its default is 0.2 seconds.
+
+```python
+"poll_interval": 4,   # base polling interval [seconds], 0 for continuous, -1 to disable (default: 30)
+"poll_groups" : {
+         "ONCEONLY" :  0,  # polled only once on start-up and on reception of forcepoll command
+    "ALWAYS"  :  1,   # on each polling, same as omitted
+    "OFTEN"   :  5,
+    "SOMETIMES": 60,
+    "RARELY"  : 1000,
+    "DEBUG"   : -1,   # < 0 for never
+},
+"mqtt_delay" : 0.2,   # short delay to allow Home Assistant to process each discovery message
 ```
 
 ## beautifier
