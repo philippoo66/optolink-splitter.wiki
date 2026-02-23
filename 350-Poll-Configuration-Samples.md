@@ -2,7 +2,7 @@
 
 # Here we collect poll configurations in use. Please feel free to add your (tested!) configuration as well!
 
-`entities.json` files are meant to get used with create_entities.py script for creating the entities in Home Assistant according to the related `poll_list.py` 
+`homeassistant_poll_list.py` files serve as both poll lists and configurations for the `homeassistant_publish.py` script to create entities in Home Assistant.
 
 ~_**Always name/rename files to/from (add/remove extension) .txt since .py and .json are not supported.**_~ today it's working...
 
@@ -53,9 +53,7 @@ device-ID: 204d01440000050d
 
 1 heating circuit for underfloor heating, heating buffer cylinder, seperate domestic hot water storage tank
 
-[poll_list.py.txt](https://github.com/user-attachments/files/18942029/poll_list.py.txt)
-
-[homeassistant_entities.json.txt](https://github.com/user-attachments/files/18942033/homeassistant_entities.json.txt)
+[homeassistant_poll_list.py](https://github.com/user-attachments/files/25498401/homeassistant_poll_list.py)
 
 ## Vitocal Ground-source heatpumps (Vitocal xxx-G)
 Vitotronic 200 WO1C (CU401B_G) 
