@@ -13,5 +13,5 @@ The base poll interval [seconds] is set the following way:
 
 1. the `poll_interval` is initialized with a value of 30.
 2. IF `poll_interval` found in `settings_ini.py` THEN it gets overwritten from there.
-3. IF `poll_interval` found in the listmodule (`poll_list.py` or `ha_shared_config.py` (or settings_ini.py...)) THEN it gets overwritten from there.  
+3. IF `poll_interval` found in the listmodule (`poll_list.py` or `homeassistant_poll_list.py` (or settings_ini.py...)) THEN it gets overwritten from there.  
 
