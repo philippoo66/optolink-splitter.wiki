@@ -97,7 +97,12 @@ For datapoints with formats `schedvcal`, `schedvdens` (Heating, Domestic Hot Wat
 # 12:00-13:00 5 minutes every half hour (function code 1)
 # 19:30-22:00 5 minutes every 15 minutes (function code 2)
 mosquitto_pub -h your-broker -t "Vito/dhw_circulation_monday/set" -m "8:00-9:00 *3, 12:00-13:00 *1, 19:30-22:00 *2"
+```
+MQTT Explorer example:
 
+<img width="380" height="206" alt="grafik" src="https://github.com/user-attachments/assets/540e3710-d11b-4fe5-95b4-2bd234fac0f3" /><br>
+
+```
 # disable circulation (send empty string)
 mosquitto_pub -h your-broker -t "Vito/dhw_circulation_monday/set" -m ""
 
