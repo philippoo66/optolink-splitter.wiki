@@ -77,7 +77,8 @@ With the items in the polling list a Lovelace Picture elements card can be popul
 
 [poll_list.py.txt](https://github.com/user-attachments/files/18425009/poll_list.py.txt)
 
-[entities.json.txt](https://github.com/user-attachments/files/18428692/entities.json.txt)
+[homeassistant_entities.json.txt](https://github.com/user-attachments/files/25481776/homeassistant_entities.json.txt)
+
 
 ### Vitocal 200-G BWC 201.B08 of @matthias-oe
 device-ID: 0x00F8;204b014700000510
