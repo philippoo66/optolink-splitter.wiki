@@ -1,26 +1,58 @@
-## Preface
+# Home Assistant Integration (homeassistant_create_entities.py)
 
-Since version 1.9 there are two ways to create entities:
+> [!WARNING]
+> **INTEGRATION APPROACH DEPRECATED – MIGRATION RECOMMENDED**
+>
+> This approach (`homeassistant_entities.json` + `homeassistant_create_entities.py`) has been superseded by the unified `homeassistant_poll_list.py` format described in [211 Alternative Home Assistant Integration](https://github.com/philippoo66/optolink-splitter/wiki/211-Alternative-Home-Assistant-Integration), which combines poll items and entity definitions in a single file. A migration script is provided below.
 
-1. Define the desired entities in `homeassistant_entities.json` and run `homeassistant_create_entities.py`. This is described in this chapter. It requires `homeassistant_entities.json` built more or less 'in parallel' to the poll items list, taken from poll_list.py or settings_ini.py. 
-There are some 'pairs' of poll_list.py/homeassistant_entities.json available in [350 Poll Configuration Samples](https://github.com/philippoo66/optolink-splitter/wiki/350-Poll-Configuration-Samples).
+## Migration
 
-2. Entities and poll items list together defined in `ha_shared_config.py` and run `ha_publish.py`. This is described in [211 Alternative Home Assistant Integration](https://github.com/philippoo66/optolink-splitter/wiki/211-Alternative-Home-Assistant-Integration)
+### Download
+📥 [`migrate_ha_entities_to_ha_publish.py`](https://github.com/user-attachments/files/25497969/migrate_ha_entities_to_ha_publish.py)
 
+Place the script in the source directory of Optolink-Splitter alongside your existing `homeassistant_entities.json` and `poll_list.py`.
 
-## Home Assistant Integration
+### Running the Script
+```
+python migrate_ha_entities_to_ha_publish.py
+```
 
-As Optolink-Splitter makes use of MQTT it is relatively easy to integrate it with Home Assistant or any other Smart Home system for that matter. Determining which datapoints are most relevant, and accessible, for your use is the most difficult part.
+The script takes care of the heavy lifting. It restructures your configuration, converts templates to use placeholders, and groups entities by domain. The result is a well-structured `homeassistant_poll_list.py` that captures as much of your existing setup as possible. Some manual fine-tuning will still be needed before everything works perfectly, but the finishing touches should be straightforward.
 
-Integrating with Home Assistant can be done by defining the sensors and controls in the configuration file under the mqtt: heading and the binary_sensor:, sensor:, switch: and climate: sub-headings. This is the most basic way, but not very user friendly, as YAML formatting is quit strict and access to the configuration folder .homeassistant is not always guaranteed.
-A more user-friendly way is by MQTT Discovery: describing the entities in the json payload of a homeassistant/domain/id/config message. Main disadvantage of this way is that you get no feedback whatsoever. A faulty json payload will just be ignored. Also manually describing each entity in the payload section of an mqtt client is a sure way of making typos.
+The migration performs the following conversions automatically:
 
-A better approach is to describe the entities in a file and use a program to generate the discovery messages from it. A small Python program for this purpose is provided as [`homeassistant_create_entities.py`](https://github.com/philippoo66/optolink-splitter/blob/main/homeassistant_create_entities.py).
+- Entity definitions are combined with their corresponding poll items
+- Command templates are converted to use placeholders (`%DpAddr%`, `%Length%`)
+- Command topics are converted to `%mqtt_listen%`
+- Entities are grouped by domain and shared attributes
+- UTF-8 characters (e.g. `°C`, `ä`, `ö`, `ü`) are preserved
 
-This program can be executed in the source directory of Optolink-Splitter (it uses `mqtt_util.py` to send the discovery messages to the MQTT broker). It requires the file [`homeassistant_entities.json`](https://github.com/philippoo66/optolink-splitter/blob/main/homeassistant_entities.json), which contains the description of the entities. The included file is an example for a Vitocal 300-G heat pump. More examples can be found at [350 Poll Configuration Samples](https://github.com/philippoo66/optolink-splitter/wiki/350-Poll-Configuration-Samples).
+After migration, the following require manual review:
 
-Executing the program with this file will create a device and associated entities in Home Assistant. Subsequently executing the program will update the device, there is no need to delete the device in order to change an entity. With these entities, a representation of the heat pump can be defined (see example below).
+- `climate` and `water_heater` domains are commented out in the generated file and must be verified and adjusted before use
+- Template placeholders (`%DpAddr%`, `%Length%`, `%mqtt_listen%`) should be checked
+- Entity groupings may need adjustment
+- The `beautifier` settings should be reviewed and adapted to your naming conventions
+
+At the top of the generated file, a migration report summarises the results and lists any poll items that could not be matched to an entity in `homeassistant_entities.json`:
+```
+# ======================================================================
+# This report was automatically generated by migrate_ha_entities_to_ha_publish.py
+# ======================================================================
+#
+# MIGRATION REPORT:
+# - Total entities processed: 68
+# - Poll items used: 59
+# - Poll items NOT used: 1
+#
+# Unused poll items (may need manual review):
+#   - hk2temp
+```
+
+## Home Assistant Example & Climate Entity
+
+With these entities, a representation of the heat pump can be defined (see example below).
 
 ![image](https://github.com/user-attachments/assets/3a1dc3e1-ede7-4e0b-9ec8-133c15ebd795)
 
-For most entities the description is straightforward. The climate entities however are more complex. Also, the way the Vitotronic thermostats are defined cannot be mapped one-on-one to the Home Assistant Climate entity. Most notable is the fact that changing the temperature setting in the climate entity will affect the setting of the then current profile. Temporarily changing the temperature in the Vitotronic way is by selecting either the Party or the Spar (Comfort or Eco in HA terms) preset. Also, the presets and the modes are in the Vitotronic interface accessed in the same byte. As Optolink-Splitter cannot change an individual bit, it is not possible to independently set the mode of operation and select a preset.
+For most entities the description is straightforward. The `climate` entities however are more complex. Also, the way the Vitotronic thermostats are defined cannot be mapped one-to-one to the Home Assistant `climate` entity. Most notable is the fact that changing the temperature setting in the `climate` entity will affect the setting of the then current profile. Temporarily changing the temperature in the Vitotronic way is by selecting either the Party or the Spar (Comfort or Eco in HA terms) preset. Also, the presets and the modes are in the Vitotronic interface accessed in the same byte. As Optolink-Splitter cannot change an individual bit, it is not possible to independently set the mode of operation and select a preset.
