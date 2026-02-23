@@ -3,8 +3,8 @@
 The list of poll items is retreived the following way:
 
 1. the `poll_list.items` list is initialized as an empty list.
-2. IF `poll_list.py` is found THEN the `poll_items` are taken from there (if exitsts).
-3. ELSE_IF `ha_shared_config.py` is found THEN `poll_items` are taken from there.
+2. IF `poll_list.py` is found THEN the `poll_items` are taken from there (if exitss).
+3. ELSE_IF `homeassistant_poll_list.py` is found THEN `poll_items` are taken from there.
 4. ELSE `poll_items` from `settings_ini.py` are taken (if exists).
 
 ## Poll Interval
