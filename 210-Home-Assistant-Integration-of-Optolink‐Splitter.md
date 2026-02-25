@@ -8,7 +8,7 @@
 ## Migration
 
 ### Download
-📥 [`migrate_ha_entities_to_ha_publish.py`](https://github.com/user-attachments/files/25497969/migrate_ha_entities_to_ha_publish.py)
+📥 [migrate_ha_entities_to_ha_publish.py](https://github.com/user-attachments/files/25542933/migrate_ha_entities_to_ha_publish.py)
 
 Place the script in the source directory of Optolink-Splitter alongside your existing `homeassistant_entities.json` and `poll_list.py`.
 
