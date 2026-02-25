@@ -8,7 +8,7 @@
 ## Migration
 
 ### Download
-📥 [migrate_ha_entities_to_ha_publish.py](https://github.com/user-attachments/files/25542933/migrate_ha_entities_to_ha_publish.py)
+📥 [migrate_ha_entities_to_ha_publish.py (v1.1)](https://github.com/user-attachments/files/25542933/migrate_ha_entities_to_ha_publish.py)
 
 Place the script in the source directory of Optolink-Splitter alongside your existing `homeassistant_entities.json` and `poll_list.py`.
 
@@ -25,7 +25,6 @@ The migration performs the following conversions automatically:
 - Command templates are converted to use placeholders (`%DpAddr%`, `%Length%`)
 - Command topics are converted to `%mqtt_listen%`
 - Entities are grouped by domain and shared attributes
-- UTF-8 characters (e.g. `°C`, `ä`, `ö`, `ü`) are preserved
 
 After migration, the following require manual review:
 
