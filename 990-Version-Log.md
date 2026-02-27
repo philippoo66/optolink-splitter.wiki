@@ -1,3 +1,8 @@
+## Version 1.11.5.0
+- improvements of homeassistant integration support
+
+27.02.2026 
+
 ## Version 1.11.3.3
 minors...
 - stats can get requested (as response) by sending `getstats` as command 
