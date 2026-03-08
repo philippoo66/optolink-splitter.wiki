@@ -20,11 +20,11 @@ A more user-friendly way is by MQTT Discovery: describing the entities in the js
 
 # Structure of the homeassistant_poll_list.py "_poll_list_"
 ## poll arrays
-The "poll" arrays contained within the shared_config consist of the well known poll_items. For the shared configuration, the poll_cycle must always be specified:
+The "poll" arrays contained within the poll_list consists of the well known poll_items. For this configuration, the poll_cycle must always be specified:
 
 `(<poll_cycle>, <name>, <address>, <length> [, <scale/type> [, <signed>]])`
 
-The name `<name>` and `<address>` of the poll_items are used to generate the HA entity **unique_id** {name}_{address}, while the HA **name** is created directly from the `<name>` by replacing underscores with spaces and converting the result to title case using the Python function _title()_.
+The name `<name>` of the poll_items is used to generate the HA entity **unique_id** {name}. The HA **name** is created from the `<name>` by replacing underscores with spaces and converting the result to title case using the Python function _title()_ (see **beautifiers**).
 
 ## device
 The HA MQTT device is identified by name, model, and manufacturer
@@ -100,7 +100,7 @@ In order to be able to group multiple poll_items for read/write entities as well
 
 <img width="634" height="124" alt="grafik" src="https://github.com/user-attachments/assets/d4dd904d-58c9-4eeb-8013-f21436c22396" />
 
-For more complex components like `climate` or `water_heater`, referencing a single data point is insufficient. In this case, the name of the poll item can be used:
+For more complex components like `climate` or `water_heater`, referencing a single data point is insufficient. In this case, the name of the poll item must be used:
 
 <img width="1202" height="448" alt="grafik" src="https://github.com/user-attachments/assets/8afcb2f0-0ff5-4331-b6da-0fb8c884a65d" />
 
@@ -116,7 +116,9 @@ Any MQTT topics (currently only energy) that are not generated via the poll_item
 
 
 # Home Assistant Discovery
-To make all entities known in HA, the script _homeassistant_publish.py_ must be run.
+
+## publish
+To publish all entities to HA, the script _homeassistant_publish.py_ must be run.
 
 <img width="769" height="421" alt="grafik" src="https://github.com/user-attachments/assets/68ff760b-3830-4666-98da-01dabeb3a288" />
 
@@ -125,4 +127,9 @@ If you want to eliminate failed attempts in HA, you can (based on my experience 
 If new entities are added (or not), _homeassistant_publish.py_ can be called again at any time.
 
 <img width="793" height="744" alt="grafik" src="https://github.com/user-attachments/assets/7c95d454-1032-4e3f-baa8-51364157ae39" />
+
+## console output
+The script _homeassistant_publish.py_ accepts the command line argument _--console_ (short _-c_)
+
+<img width="873" height="949" alt="grafik" src="https://github.com/user-attachments/assets/4d4f7545-c117-4200-9eb1-df6f5ef006d7" />
 
