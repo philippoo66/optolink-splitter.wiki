@@ -1,6 +1,6 @@
 ## Preface
 
-This enhanced version of the integration described here will be available soon!
+This enhanced version of the integration introduced with Version **V1.11.5.0**
 
 After the release of the first version, several opportunities for improvement became apparent, along with some features that turned out to be unnecessary. Following a very productive exchange with **EarlSneedSinclair** and a few development iterations, the integration has been significantly refined. In essence, `ha_shared_config` still functions as before, but the integration now consists of three components:
 
