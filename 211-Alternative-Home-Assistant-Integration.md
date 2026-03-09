@@ -129,7 +129,16 @@ If new entities are added (or not), _homeassistant_publish.py_ can be called aga
 <img width="793" height="744" alt="grafik" src="https://github.com/user-attachments/assets/7c95d454-1032-4e3f-baa8-51364157ae39" />
 
 ## console output
-The script _homeassistant_publish.py_ accepts the command line argument _--console_ (short _-c_)
+The script _homeassistant_publish.py_ accepts the command-line argument _--console_ (short _-c_), which causes all data to be output to the console instead of actually sending it to the Home Assistant via MQTT.
 
 <img width="873" height="949" alt="grafik" src="https://github.com/user-attachments/assets/4d4f7545-c117-4200-9eb1-df6f5ef006d7" />
 
+For users less familiar with Unix, here's a hint for useful usage:
+
+Output the current version of the _homeassistant_poll_list.py_ to a file:
+
+`python homeassistant_publish.py --console > publish_V1.txt`
+
+After making changes to _homeassistant_poll_list.py_, you can check the result before publishing by comparing it to the output of a previous version.
+
+`python homeassistant_publish.py --console | diff  publish_V1.txt - `
