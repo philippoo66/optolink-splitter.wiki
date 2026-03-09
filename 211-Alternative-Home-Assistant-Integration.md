@@ -106,8 +106,7 @@ For more complex components like `climate` or `water_heater`, referencing a sing
 
 The same features are used to define HA button controls:
 
-<img width="411" height="107" alt="grafik" src="https://github.com/user-attachments/assets/96323167-0528-40ee-856f-eabb4542456a" />
-
+<img width="734" height="107" alt="grafik" src="https://github.com/user-attachments/assets/5061d576-6656-4a72-a2db-57f4c98c85f4" />
 
 ## nopoll domains
 Any MQTT topics (currently only energy) that are not generated via the poll_items can be defined through a nopoll array. They will then only be transmitted to HA. Currently, the nopoll entry must also have the attributes `(<poll_cycle>, <name>, <address>,)`
