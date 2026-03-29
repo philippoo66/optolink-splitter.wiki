@@ -179,7 +179,7 @@ negative (decimal integer) values are possible since V1.4.2.2. With older versio
 
 `<command>; <address>; <value>`
 
-This is used to write 'complex' data points.
+This is used to write 'complex' data points. The data length is derived from the byte length of `value` (e.g. 00a7b5 -> 3 bytes).
 
 ### command
 
