@@ -119,7 +119,7 @@ This pull request introduces a major new feature: user-friendly MQTT `/set` topi
 20.01.2026
 
 ## Version 1.9.1.2
-- MQTT client-id made as `"olswitch_" + settings.mqtt_topic` to allow multiple switches (instannces) running.
+- MQTT client-id made as `"olswitch_" + settings.mqtt_topic` to allow multiple switches (instannces) running (previously "olswitch" only).
 
 13.01.2026
 
