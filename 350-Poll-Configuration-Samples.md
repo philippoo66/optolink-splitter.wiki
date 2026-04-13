@@ -77,9 +77,11 @@ With the items in the polling list a Lovelace Picture elements card can be popul
 
 [homeassistant_entities.json.txt](https://github.com/user-attachments/files/25481776/homeassistant_entities.json.txt)
 
-### Vitocal 333-G with Vitovent 300-F of @SpezialAgent
+### Vitocal 333-G with Vitovent 300-F, Natural Cooling of @SpezialAgent
 
-Underfloor heating, 1 Heating circuit
+Vitotronic 200 WO1C
+
+1 Heating circuit, Underfloor heating 
 
 [poll_list.py](https://github.com/user-attachments/files/26644933/poll_list.py)
 
