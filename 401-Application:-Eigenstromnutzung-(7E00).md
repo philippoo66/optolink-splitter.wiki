@@ -1,4 +1,4 @@
-<img width="800" alt="grafik" src="https://github.com/user-attachments/assets/bce4edae-4eb7-4640-82a9-6d2fc0eed49f" /><br>
+<img width="720" alt="grafik" src="https://github.com/user-attachments/assets/bce4edae-4eb7-4640-82a9-6d2fc0eed49f" /><br>
 
 7E00=2 erwartet die Regelung die Leistungswerte über Smart Home: Die Verbrauchsdaten zur Eigenstromnutzung werden über ein Smart Home System an die Wärmepumpenregelung übertragen.
 
