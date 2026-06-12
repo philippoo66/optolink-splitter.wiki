@@ -5,6 +5,6 @@ B061 = Phase 2<br>
 B062 = Phase 3<br>
 
 Die Struktur sind 3 Byte insgesamt.<br>
-1x 16 Bit Wert mit der PV-Leistung (Überschuss) in 0,01kW.<br>
+1x 16 Bit Wert (little endian) mit der PV-Leistung (Überschuss) in 0,01kW.<br>
 Byte 3 ist der Status: 0 = OK / 1 = Fehler / 6 = nicht vorhanden
 
