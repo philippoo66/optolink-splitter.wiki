@@ -1,3 +1,8 @@
+## Version 1.11.6.0
+- fixes by CM000n Simon Hoerrle, thank you!
+ 
+21.10.2026
+
 ## Version 1.11.5.0
 - improvements of homeassistant integration support
 
