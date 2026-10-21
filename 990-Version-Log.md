@@ -1,5 +1,13 @@
 ## Version 1.11.6.0
 - fixes by CM000n Simon Hoerrle, thank you!
+  
+https://github.com/philippoo66/optolink-splitter/pull/250
+
+https://github.com/philippoo66/optolink-splitter/pull/249
+
+https://github.com/philippoo66/optolink-splitter/pull/248
+
+https://github.com/philippoo66/optolink-splitter/pull/247
  
 21.10.2026
 
