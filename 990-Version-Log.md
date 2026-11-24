@@ -1,3 +1,8 @@
+## Version 1.11.6.1
+- inbuff crop corrected
+
+24.11.2026
+
 ## Version 1.11.6.0
 - fixes by CM000n Simon Hoerrle, thank you!!
   
