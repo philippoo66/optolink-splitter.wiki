@@ -32,3 +32,5 @@ Attached is an Excel file with the ecnDatapointType table and the results of the
 
 
 Find samples of polling lists here: https://github.com/philippoo66/optolink-splitter/wiki/350-Poll-Configuration-Samples
+
+An English version of the `Viessmann.Parameter.Adresses.xlsx` is also available [here](https://github.com/f18m/viessmann-parameters-english) for non-German speakers.
