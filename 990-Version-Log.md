@@ -1,3 +1,14 @@
+## Version 1.11.7.0
+based on input by Xander2980 - thank you!
+- reason_code regarded in mqtt.on_connect() and on_disconnect()
+- LWT always sent with qos=1
+- set topics level generation via loop, min/max_levels as variables
+- make all read data getting sent again on_connect
+  - therefor made force_poll_flag as event and moved to utils
+- addr/len check in VS2 responses, failure cause ret code 0xFC
+
+17.12.2026
+
 ## Version 1.11.6.1
 - inbuff crop corrected
 
