@@ -6,6 +6,7 @@ based on input by Xander2980 - thank you!
 - make all read data getting sent again on_connect
   - therefor made force_poll_flag as event and moved to utils
 - addr/len check in VS2 responses, failure cause ret code 0xFC
+- reset comm_errors to half threshold to allow some glitch after re-start in case of
 
 17.12.2026
 
