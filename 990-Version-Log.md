@@ -1,5 +1,8 @@
 ## Version 1.11.7.0
 based on input by Xander2980 - thank you!
+
+https://github.com/philippoo66/optolink-splitter/issues/261 , https://github.com/philippoo66/optolink-splitter/issues/260 , https://github.com/philippoo66/optolink-splitter/issues/259 , https://github.com/philippoo66/optolink-splitter/issues/258
+
 - reason_code regarded in mqtt.on_connect() and on_disconnect()
 - LWT always sent with qos=1
 - set topics level generation via loop, min/max_levels as variables
