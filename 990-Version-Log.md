@@ -1,3 +1,8 @@
+## Version 1.11.7.1
+- detect_vs1() slice corrected, thanks to Xander2980 
+
+23.12.2026
+
 ## Version 1.11.7.0
 based on input by Xander2980 - thank you!
 
